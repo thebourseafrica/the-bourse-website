@@ -1,0 +1,6 @@
+{
+  "name": "the-bourse-website",
+  "private": true,
+  "description": "The Bourse website — front end for the Beehiiv publication.",
+  "engines": { "node": ">=18" }
+}
