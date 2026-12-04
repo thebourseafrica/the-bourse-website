@@ -212,10 +212,10 @@ footer{border-top:1px solid var(--rule);margin-top:24px}
 .bob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .deal{border:1px solid var(--rule);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:18px;background:#fff;transition:box-shadow .4s,transform .4s}
 .deal:hover{box-shadow:0 30px 60px -36px rgba(23,20,15,.35);transform:translateY(-2px)}
-.deal-top{display:flex;justify-content:space-between;align-items:center}
+.deal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .deal-code{display:flex;align-items:center;gap:12px}
-.deal-code .h{font-size:28px;letter-spacing:.06em}
-.deal .ref{font:500 11px 'Geist',sans-serif;color:var(--mute);letter-spacing:.06em}
+.deal-code .h{font-size:clamp(21px,1.9vw,28px);letter-spacing:.06em;white-space:nowrap}
+.deal .ref{font:500 11px 'Geist',sans-serif;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
 .deal-amt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--ink);padding-top:16px}
 .deal-amt .h{font-size:44px;line-height:1}
 .deal-amt .m{color:var(--ink)}
@@ -265,7 +265,7 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
 .ev .d{font:500 13px/1.3 'Geist',sans-serif}
 .ev .h{font-size:26px}
 .inrow.light input{border-radius:999px;padding:0 18px}
-@media (max-width:1000px){
+@media (max-width:1120px){
   .bob{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:900px){
