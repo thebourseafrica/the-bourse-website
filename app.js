@@ -13,23 +13,17 @@ let ISSUES = [
   { title: 'The Coca-Cola Machine: How the World’s Biggest Beverage Brand Stays Undefeated', short: 'The Coca-Cola Machine', slug: 'the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', sub: 'Tell me of a place on this planet where I cannot find Coke', dek: 'How bottlers, brands and distribution keep the world’s biggest beverage company undefeated.', kicker: 'Case Study', tags: ['case-studies', 'business-investments', 'companies'], date: 'Mar 6, 2025', min: '8 min', by: 'The Bourse Africa, Easter Fanning & Joseph Karobio', img: 'img/coke.jpg', alt: 'A bottle of Coca-Cola', href: BH + 'p/the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', ext: true },
   { title: 'How AI Is Transforming Africa', short: 'How AI Is Transforming Africa', slug: 'how-ai-is-transforming-africa', sub: 'AI in Africa means more than just ChatGPT', dek: 'From health and agriculture to payments and education: solutions built for local problems.', kicker: 'Industries', tags: ['industries'], date: 'Jan 26, 2025', min: '9 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/servers.jpg', alt: 'Server racks', href: BH + 'p/how-ai-is-transforming-africa', ext: true },
   { title: 'From Empty Aisles to Packed Shelves: Kenya’s Retail Revolution', short: 'From Empty Aisles to Packed Shelves', slug: 'from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', sub: 'The Retail Phoenix is Rising', dek: 'After Nakumatt and Tuskys fell, Naivas and Carrefour rose — and Quickmart, China Square and Panda Mart followed.', kicker: 'Industries', tags: ['industries'], date: 'Jan 11, 2025', min: '11 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/retail-aisle.jpg', alt: 'A supermarket aisle', href: BH + 'p/from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', ext: true },
-  { title: 'The Middle Class is Growing, But Is it Really?', short: 'The Middle Class is Growing, But Is it Really?', slug: 'the-middle-class-is-growing-but-is-it-really', sub: 'Does the growth we are seeing mean anything?', dek: 'Kenya’s middle class drives consumption and start-ups — but inflation and inequality dilute its gains.', kicker: 'Economics', tags: ['economics'], date: 'Jan 3, 2025', min: '8 min', by: 'Easter Fanning', img: 'img/market.jpg', alt: 'A produce market seen from above', href: BH + 'p/the-middle-class-is-growing-but-is-it-really', ext: true },
-  { title: 'Through the Turbulence', short: 'Through the Turbulence', slug: 'through-the-turbulence', sub: 'A Narrative of Hope for Kenya Airways', dek: 'From East African Airways in 1946 to privatisation, a debt-funded expansion, a planned delisting — and the first operating profit in a decade.', kicker: 'Case Study', tags: ['case-studies', 'finance'], date: 'Apr 12, 2024', min: '9 min', by: 'Easter Fanning', img: 'img/kq-wing.jpg', alt: 'A Kenya Airways wingtip above the clouds', href: '#through-the-turbulence', ext: false }
+  { title: 'The Middle Class is Growing, But Is it Really?', short: 'The Middle Class is Growing, But Is it Really?', slug: 'the-middle-class-is-growing-but-is-it-really', sub: 'Does the growth we are seeing mean anything?', dek: 'Kenya’s middle class drives consumption and start-ups — but inflation and inequality dilute its gains.', kicker: 'Economics', tags: ['economics'], date: 'Jan 3, 2025', min: '8 min', by: 'Easter Fanning', u: '1741991110666-88115e724741', img: 'img/market.jpg', alt: 'Nairobi on a clear day', href: BH + 'p/the-middle-class-is-growing-but-is-it-really', ext: true },
+  { title: 'Through the Turbulence', short: 'Through the Turbulence', slug: 'through-the-turbulence', sub: 'A Narrative of Hope for Kenya Airways', dek: 'From East African Airways in 1946 to privatisation, a debt-funded expansion, a planned delisting — and the first operating profit in a decade.', kicker: 'Case Study', tags: ['case-studies', 'finance'], date: 'Apr 12, 2024', min: '9 min', by: 'Easter Fanning', u: '1784672734342-a4b8d144c719', img: 'img/kq-wing.jpg', alt: 'An aircraft wing against a sunset sky', href: '#through-the-turbulence', ext: false }
 ];
 const BUNDLED = ISSUES.slice();
-const BOOKS = [
-  ['The Real Thing: Truth and Power at the Coca-Cola Company', 'Constance L. Hays', '2004', 'The inside history of the bottler system and the brand our Coca-Cola case study describes from the outside.', 0],
-  ['Hard Landing', 'Thomas Petzinger Jr.', '1995', 'Why airlines are among the hardest businesses to run profitably — context for any national carrier’s turnaround.', 4],
-  ['Poor Economics', 'Abhijit V. Banerjee & Esther Duflo', '2011', 'How households near the line between poverty and the middle class actually earn, save and spend.', 3],
-  ['The Fortune at the Bottom of the Pyramid', 'C. K. Prahalad', '2004', 'The case for serving price-sensitive consumers profitably — the logic behind modern retail’s expansion.', 2],
-  ['It’s Our Turn to Eat', 'Michela Wrong', '2009', 'Kenya’s political economy through one whistleblower’s story — how power and procurement shape markets.', 4],
-  ['Power and Prediction', 'Ajay Agrawal, Joshua Gans & Avi Goldfarb', '2022', 'Why AI changes who decides, not just how fast — a frame for judging which AI ventures will last.', 1]
-];
 // ---- Photography: very high-res, served by Unsplash's image CDN in modern formats ----
 const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${w > 2000 ? 72 : 80}`;
 const SRCSET = (id) => [1080, 1600, 2400, 3200].map((w) => U(id, w) + ' ' + w + 'w').join(', ');
+const SECIMG = { finance: '1637459296722-21d4d4413053', economics: '1678182451047-196f22a4143e', 'business-investments': '1610374792793-f016b77ca51a', industries: '1748944078380-3d12ffee7378', 'case-studies': '1593182440709-4b7b56482c55', leaders: '1542744173-8e7e53415bb0' };
+const pic = (i, sizes) => i.u ? `src="${U(i.u, 900)}" srcset="${[600, 900, 1400].map((w) => U(i.u, w) + ' ' + w + 'w').join(', ')}" sizes="${sizes || '(max-width:900px) 80vw, 25vw'}"` : `src="${esc(i.img)}"`;
 const CITIES = [
-  { name: 'Johannesburg', id: '1636706519609-988babca3dd5', alt: 'Johannesburg skyline at golden hour' },
+  { name: 'Johannesburg', id: '1637459297091-7fe9bc76b745', alt: 'Sandton, Johannesburg’s financial district' },
   { name: 'Nairobi', id: '1693902997450-7e912c0d3554', alt: 'Nairobi city centre under a bright sky' },
   { name: 'Lagos', id: '1765475467677-579353b25ce0', alt: 'Victoria Island, Lagos, from the water' },
   { name: 'Cairo', id: '1634154955216-0a8455e2fb15', alt: 'Cairo and the Nile at sunset' },
@@ -58,23 +52,24 @@ const $ = (id) => document.getElementById(id);
 const drawPanel = () => { $('panelSections').innerHTML = SECTIONS.map((s) => `<div class="pgroup"><a class="pparent" href="#${s.id}">${esc(s.name)}</a>${s.subs.length ? `<div class="psubs">${s.subs.map((x) => `<a href="#${x.id}">${esc(x.name)}</a>`).join('')}</div>` : ''}</div>`).join(''); };
 $('footSections').innerHTML += SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.name)}</a>${s.subs.map((x) => `<a href="#${x.id}" style="padding-left:14px">${esc(x.name)}</a>`).join('')}`).join('');
 
-const item = (i) => `<a class="item" ${lnk(i)}><img src="${i.img}" alt="" loading="lazy"><span style="display:flex;flex-direction:column;gap:5px"><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><span class="h" style="font-size:23px;line-height:1.15">${esc(i.title)}</span><span style="font-size:16px;font-style:italic;color:var(--mute)">${esc(i.sub)}</span><span class="m" style="font-size:12px">${esc(i.by)}</span></span><span class="m meta" style="text-align:right">${esc(i.date)}<br>${esc(i.min)}${i.ext ? ' · Beehiiv ↗' : ''}</span></a>`;
+const item = (i) => `<a class="item" ${lnk(i)}><img ${pic(i, '120px')} alt="" loading="lazy"><span style="display:flex;flex-direction:column;gap:5px"><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><span class="h" style="font-size:23px;line-height:1.15">${esc(i.title)}</span><span style="font-size:16px;font-style:italic;color:var(--mute)">${esc(i.sub)}</span><span class="m" style="font-size:12px">${esc(i.by)}</span></span><span class="m meta" style="text-align:right">${esc(i.date)}<br>${esc(i.min)}${i.ext ? ' · Beehiiv ↗' : ''}</span></a>`;
 function renderData() {
 drawPanel();
-const L = ISSUES[0];
-$('leadMain').innerHTML = L ? `<a class="lead-a" ${lnk(L)}><span class="ph"><img src="${esc(L.img)}" alt="${esc(L.alt)}"></span><span class="meta2"><span class="cap k" style="font-size:11px">${esc(L.kicker)}</span><span class="m">${esc(L.date)}${L.min ? ' · ' + esc(L.min) : ''}</span></span><h3 class="h">${esc(L.title)}</h3><p>${esc(L.dek)}</p><span class="m">${esc(L.by)}</span></a>` : '';
-$('leadSide').innerHTML = ISSUES.slice(1, 5).map((i) => `<a class="side-i" ${lnk(i)}><span><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><h3 class="h">${esc(i.short)}</h3><span class="m" style="font-size:12px">${esc(i.date)}${i.min ? ' · ' + esc(i.min) : ''}</span></span><img src="${esc(i.img)}" alt="" loading="lazy"></a>`).join('');
-$('allList').innerHTML = ISSUES.map(item).join('');
+$('latest').innerHTML = ISSUES.slice(0, 4).map((i) => `<a class="lcard" ${lnk(i)}><span class="ph"><img ${pic(i)} alt="${esc(i.alt)}" loading="lazy"><span class="tag">${esc(i.kicker)}</span></span><span class="m meta">${esc(i.date)}${i.min ? ' · ' + esc(i.min) + ' read' : ''}</span><h3 class="h">${esc(i.short)}</h3><p>${esc(i.dek)}</p></a>`).join('');
 const cs = ISSUES.filter((i) => i.tags.includes('case-studies')).slice(0, 3);
-$('cases').innerHTML = cs.map((i) => `<a ${lnk(i)} style="display:flex;flex-direction:column;gap:12px"><img src="${i.img}" alt="${esc(i.alt)}" style="aspect-ratio:4/3" loading="lazy"><span class="cap" style="color:#BDB5AA;font-size:11px">${esc(i.date)} · ${esc(i.min)}</span><span class="h" style="font-size:28px;line-height:1.1">${esc(i.short)}</span><span style="font-style:italic;color:#D9D1C2">${esc(i.sub)}</span></a>`).join('') +
+$('cases').innerHTML = cs.map((i) => `<a ${lnk(i)} style="display:flex;flex-direction:column;gap:12px"><img ${pic(i, '(max-width:900px) 90vw, 30vw')} alt="${esc(i.alt)}" style="aspect-ratio:4/3" loading="lazy"><span class="cap" style="color:#BDB5AA;font-size:11px">${esc(i.date)} · ${esc(i.min)}</span><span class="h" style="font-size:28px;line-height:1.1">${esc(i.short)}</span><span style="font-style:italic;color:#D9D1C2">${esc(i.sub)}</span></a>`).join('') +
   (cs.length < 3 ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:4/3;border-radius:12px;border:1px dashed #5E5852;display:flex;align-items:center;justify-content:center"><span class="cap" style="color:#8A837B">In preparation</span></div><span class="cap" style="color:#BDB5AA;font-size:11px">Announced March 2025</span><span class="h" style="font-size:28px;line-height:1.1">Rwanda — Phoenix</span><span style="font-style:italic;color:#D9D1C2">Announced in The Coca-Cola Machine issue.</span></div>` : '');
-$('explore').innerHTML = SECTIONS.map((s, n) => `<div class="desk"><div class="top"><span class="n">0${n + 1}</span><span class="m" style="font-size:12px">${plural(countFor(s.id))}</span></div><a href="#${s.id}"><h3 class="h">${esc(s.name)} <span class="ar">→</span></h3></a><p>${esc(s.line)}</p>${s.subs.length ? `<div class="subs">${s.subs.map((x) => `<a href="#${x.id}">${esc(x.name)}</a>`).join('')}</div>` : ''}</div>`).join('');
-$('books').innerHTML = BOOKS.map(([t, a, y, why, n]) => { const i = ISSUES.find((x) => x.slug === BUNDLED[n].slug) || BUNDLED[n]; return `<article style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;border-top:1px solid var(--rule);padding:28px 0"><div style="aspect-ratio:2/3;border-radius:8px;background:var(--ink);color:var(--bg);padding:12px;display:flex;flex-direction:column;justify-content:space-between"><span class="h" style="font-size:15px;line-height:1.1">${esc(t.split(':')[0])}</span><span class="ui" style="font-size:9px;color:#BDB5AA">${esc(a)}</span></div><div style="display:flex;flex-direction:column;gap:8px"><h2 class="h" style="font-size:28px;line-height:1.1">${esc(t)}</h2><span class="m" style="color:var(--ink)">${esc(a)} · ${esc(y)}</span><p style="margin:0;color:var(--soft)">${esc(why)}</p><a class="m" ${lnk(i)}>Read alongside: <span style="color:var(--ink);font-weight:500">${esc(i.short)}</span> →</a></div></article>`; }).join('');
+const arts = (n) => n === 0 ? 'Coming soon' : n + (n === 1 ? ' article' : ' articles');
+$('explore').innerHTML = SECTIONS.map((x, n) => `<div class="tile2"><img src="${U(SECIMG[x.id], 900)}" srcset="${[600, 900, 1400].map((w) => U(SECIMG[x.id], w) + ' ' + w + 'w').join(', ')}" sizes="(max-width:900px) 92vw, 33vw" alt="" loading="lazy"><a class="cover" href="#${x.id}" aria-label="${esc(x.name)}"></a><div class="in"><div class="top"><span>0${n + 1}</span><span class="cnt">${arts(countFor(x.id))}</span></div><div><h3 class="h">${esc(x.name)}</h3><p>${esc(x.line)}</p>${x.subs.length ? `<div class="subs">${x.subs.map((y) => `<a href="#${y.id}">${esc(y.name)}</a>`).join('')}</div>` : ''}</div></div></div>`).join('');
+const groups = SECTIONS.filter((x) => countFor(x.id) > 0);
+$('artIndex').innerHTML = groups.map((x) => `<button type="button" data-go="g-${x.id}">${esc(x.name)} <i>${countFor(x.id)}</i></button>`).join('');
+$('artGroups').innerHTML = groups.map((x, n) => { const subs = x.subs.filter((y) => countFor(y.id) > 0); return `<section class="agrp" id="g-${x.id}"><div class="agrp-h"><span class="n">0${n + 1}</span><h2 class="h"><a href="#${x.id}">${esc(x.name)}</a></h2><p>${esc(x.line)}</p>${subs.length ? `<div class="chips">${subs.map((y) => `<a href="#${y.id}">${esc(y.name)} · ${countFor(y.id)}</a>`).join('')}</div>` : ''}</div><div class="list">${ISSUES.filter((i) => i.tags.includes(x.id)).map(item).join('')}</div></section>`; }).join('');
 }
 renderData();
 
 $('shares').innerHTML = [['Government of Kenya', 48.9], ['KQ Lenders 2017 (bank consortium)', 38.1], ['KLM (Royal Dutch Airlines)', 7.8], ['Minority shareholders (via the NSE)', 2.8], ['Employee Share Ownership Plan', 2.4]].map(([l, v], n) => `<div class="bar-row"><div>${esc(l)}<div class="track"><i style="width:${v}%;${n ? '' : 'background:var(--ox)'}"></i></div></div><div style="text-align:right;font-weight:600">${v}%</div></div>`).join('');
 $('toc').innerHTML = ['A bit of history', 'The birth of Kenya Airways', 'KQ takes off', 'The start of turbulence', 'The delisting', 'Hope rekindled', 'KQ 2.0'].map((t, n) => `<a href="#through-the-turbulence" data-to="a${n + 1}" style="font-size:14px;color:var(--soft);padding:4px 0">${n + 1} · ${t}</a>`).join('');
+document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) { const el = $(g.dataset.go); scrollTo({ top: el.getBoundingClientRect().top + scrollY - 84, behavior: 'smooth' }); } });
 document.querySelectorAll('#toc a').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); $(a.dataset.to).scrollIntoView({ behavior: 'smooth' }); }));
 
 // section view
@@ -104,7 +99,7 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
 (function stage() {
   const st = $('stage'); if (!st) return;
   $('slides').innerHTML = CITIES.map((c, n) => `<figure class="slide${n ? '' : ' on'}"><img ${n ? 'data-' : ''}srcset="${SRCSET(c.id)}" sizes="100vw" ${n ? 'data-' : ''}src="${U(c.id, 1600)}" alt="${esc(c.alt)}"${n ? '' : ' fetchpriority="high"'}></figure>`).join('');
-  $('cities').innerHTML = CITIES.map((c, n) => `<button class="city${n ? '' : ' on'}" role="tab" aria-selected="${!n}" aria-label="Show ${esc(c.name)}">${esc(c.name)}<i><b></b></i></button>`).join('');
+  $('cities').innerHTML = CITIES.map((c, n) => `<button class="city${n ? '' : ' on'}" role="tab" aria-selected="${!n}" aria-label="Show ${esc(c.name)}"><i><b></b></i></button>`).join('');
   const slides = [...st.querySelectorAll('.slide')], btns = [...st.querySelectorAll('.city')];
   const load = (n) => { const im = slides[n].querySelector('img'); if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
   let cur = 0;
@@ -191,10 +186,10 @@ menuBtn.addEventListener('click', () => setMenu(!panel.classList.contains('open'
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 // router
-const VIEWS = { home: 'v-home', about: 'v-about', 'reading-list': 'v-reading-list', episodes: 'v-episodes', 'through-the-turbulence': 'v-article', search: 'v-search', ventures: 'v-ventures', community: 'v-community', all: 'v-all' };
+const VIEWS = { home: 'v-home', about: 'v-about', articles: 'v-articles', episodes: 'v-episodes', 'through-the-turbulence': 'v-article', search: 'v-search', ventures: 'v-ventures', community: 'v-community' };
 const ANCHORS = { 'ventures-form': 'ventures', bob: 'ventures', events: 'community', 'event-services': 'community', 'event-form': 'community' };
-const ALIAS = { raise: 'ventures', 'raise-form': 'ventures-form' };
-const TITLES = { 'v-home': 'The Bourse, Stay Curious', 'v-ventures': 'Bourse Ventures — The Bourse', 'v-community': 'Community — The Bourse', 'v-all': 'All issues — The Bourse' };
+const ALIAS = { raise: 'ventures', 'raise-form': 'ventures-form', 'reading-list': 'articles', all: 'articles' };
+const TITLES = { 'v-home': 'The Bourse, Stay Curious', 'v-ventures': 'Bourse Ventures — The Bourse', 'v-community': 'Community — The Bourse', 'v-articles': 'Articles — The Bourse' };
 function route() {
   let h = location.hash.slice(1);
   if (ALIAS[h]) { h = ALIAS[h]; history.replaceState(null, '', '#' + h); }
@@ -219,14 +214,16 @@ const PARENT = { 'political-economics': 'economics', 'geoeconomics': 'economics'
 const FALLBACK_IMG = ['img/market.jpg', 'img/retail-aisle.jpg', 'img/servers.jpg', 'img/johannesburg.jpg', 'img/lagos.jpg'];
 const fmtDate = (t) => new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace(/(\d+) (\w+) (\d+)/, '$2 $1, $3');
 function fromBeehiiv(p, n) {
+  const b = BUNDLED.find((x) => x.slug === p.slug);
   const tags = [];
   (p.tags || []).forEach((t) => { const id = TAGMAP[String(t).toLowerCase().trim()]; if (id && !tags.includes(id)) { tags.push(id); if (PARENT[id] && !tags.includes(PARENT[id])) tags.push(PARENT[id]); } });
+  if (!tags.length && b) b.tags.forEach((t) => tags.push(t));
   const sub = tags.find((t) => PARENT[t]);
   const top = tags.find((t) => !PARENT[t]);
-  const kicker = tags.includes('case-studies') ? 'Case Study' : sub ? nameOf(PARENT[sub]) + ' · ' + nameOf(sub) : top ? nameOf(top) : 'The Bourse';
-  return { title: p.title, short: p.title.split(':')[0], sub: p.subtitle || '', dek: p.subtitle || '', kicker, tags, slug: p.slug,
+  const kicker = b && tags.join() === b.tags.join() ? b.kicker : tags.includes('case-studies') ? 'Case Study' : sub ? nameOf(PARENT[sub]) + ' · ' + nameOf(sub) : top ? nameOf(top) : 'The Bourse';
+  return { title: p.title, short: b ? b.short : p.title.split(':')[0], sub: p.subtitle || (b && b.sub) || '', dek: (b && b.dek) || p.subtitle || '', kicker, tags, slug: p.slug, u: b && b.u,
     date: fmtDate(p.date), min: p.minutes ? p.minutes + ' min' : '', by: (p.authors || []).join(', ') || 'The Bourse',
-    img: p.thumbnail || FALLBACK_IMG[n % FALLBACK_IMG.length], alt: p.title, href: '#p-' + p.slug, ext: false, web: p.web_url, featured: (p.tags || []).some((t) => /^featured$/i.test(t)) };
+    img: p.thumbnail || (b && b.img) || FALLBACK_IMG[n % FALLBACK_IMG.length], alt: (b && b.alt) || p.title, href: '#p-' + p.slug, ext: false, web: p.web_url, featured: (p.tags || []).some((t) => /^featured$/i.test(t)) };
 }
 async function loadLive() {
   if (!API) return;
@@ -249,7 +246,7 @@ async function showPost(slug) {
   $('pTitle').textContent = known ? known.title : '';
   $('pSub').textContent = known ? known.sub : '';
   $('pMeta').textContent = known ? [known.by, known.date, known.min && known.min + ' read'].filter(Boolean).join(' · ') : '';
-  $('pFig').innerHTML = known ? `<img src="${esc(known.img)}" alt="${esc(known.alt)}" style="aspect-ratio:21/9">` : '';
+  $('pFig').innerHTML = known ? `<img ${pic(known, '(max-width:1200px) 100vw, 1160px')} alt="${esc(known.alt)}" style="aspect-ratio:21/9">` : '';
   $('pBody').innerHTML = '<p class="m">Loading…</p>';
   $('pOrig').textContent = '';
   if (!API) { $('pBody').innerHTML = '<p class="m">Connect the website to Beehiiv to show this issue here.</p>'; return; }
@@ -260,7 +257,7 @@ async function showPost(slug) {
     const i = fromBeehiiv(p, 0);
     $('pKicker').textContent = i.kicker; $('pTitle').textContent = i.title; $('pSub').textContent = i.sub;
     $('pMeta').textContent = [i.by, i.date, i.min && i.min + ' read'].filter(Boolean).join(' · ');
-    if (p.thumbnail) $('pFig').innerHTML = `<img src="${esc(p.thumbnail)}" alt="${esc(p.title)}" style="aspect-ratio:21/9">`;
+    if (p.thumbnail && !(known && known.u)) $('pFig').innerHTML = `<img src="${esc(p.thumbnail)}" alt="${esc(p.title)}" style="aspect-ratio:21/9">`;
     $('pBody').innerHTML = p.html || '<p>This issue has no web version yet.</p>';
     $('pOrig').innerHTML = p.web_url ? `Also published in The Bourse newsletter. <a class="k" style="text-decoration:underline" href="${esc(p.web_url)}">View on Beehiiv ↗</a>` : '';
     document.title = i.title + ' — The Bourse';
