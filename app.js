@@ -102,10 +102,17 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
   $('cities').innerHTML = CITIES.map((c, n) => `<button class="city${n ? '' : ' on'}" role="tab" aria-selected="${!n}" aria-label="Show ${esc(c.name)}"><i><b></b></i></button>`).join('');
   const slides = [...st.querySelectorAll('.slide')], btns = [...st.querySelectorAll('.city')];
   const load = (n) => { const im = slides[n].querySelector('img'); if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
+  const WORDS = ['market', 'industry', 'company', 'founder', 'investor'];
+  const h1 = st.querySelector('h1');
+  h1.setAttribute('aria-label', 'Every market has a story.');
+  h1.innerHTML = '<span aria-hidden="true"><span class="l1">Every <span class="rot"><span class="rw">market</span></span></span><br>has a story.</span>';
+  const rot = h1.querySelector('.rot'), w = h1.querySelector('.rw');
+  const swap = (n) => { const t = WORDS[n % WORDS.length]; if (w.textContent === t) return; rot.classList.add('out'); setTimeout(() => { w.textContent = t; rot.classList.remove('out'); }, 420); };
   let cur = 0;
   const go = (n) => {
     n = (n + CITIES.length) % CITIES.length;
     load(n).then(() => {
+      swap(n);
       slides.forEach((s, k) => s.classList.toggle('on', k === n));
       btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < n); b.setAttribute('aria-selected', k === n); });
       void btns[n].offsetWidth; btns[n].classList.add('on');
