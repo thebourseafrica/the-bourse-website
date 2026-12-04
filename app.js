@@ -25,6 +25,25 @@ const BOOKS = [
   ['It’s Our Turn to Eat', 'Michela Wrong', '2009', 'Kenya’s political economy through one whistleblower’s story — how power and procurement shape markets.', 4],
   ['Power and Prediction', 'Ajay Agrawal, Joshua Gans & Avi Goldfarb', '2022', 'Why AI changes who decides, not just how fast — a frame for judging which AI ventures will last.', 1]
 ];
+// ---- Photography: very high-res, served by Unsplash's image CDN in modern formats ----
+const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${w > 2000 ? 72 : 80}`;
+const SRCSET = (id) => [1080, 1600, 2400, 3200].map((w) => U(id, w) + ' ' + w + 'w').join(', ');
+const CITIES = [
+  { name: 'Johannesburg', id: '1636706519609-988babca3dd5', alt: 'Johannesburg skyline at golden hour' },
+  { name: 'Nairobi', id: '1693902997450-7e912c0d3554', alt: 'Nairobi city centre under a bright sky' },
+  { name: 'Lagos', id: '1765475467677-579353b25ce0', alt: 'Victoria Island, Lagos, from the water' },
+  { name: 'Cairo', id: '1634154955216-0a8455e2fb15', alt: 'Cairo and the Nile at sunset' },
+  { name: 'Dar es Salaam', id: '1674334264912-704cb2a24b37', alt: 'Dar es Salaam’s skyline and harbour' }
+];
+// ---- The BOB (Bourse Order Book). Codes are African gemstones; add new deals here. revenue: null shows "On request". ----
+const DEALS = [
+  { code: 'Tiger’s Eye', ref: 'BOB-001', color: '#B07A2C', industry: 'Agriculture & food: poultry and wagyu beef', amount: '$50M', terms: '70% equity · 30% debt', revenue: null, scale: 'Poultry capacity of 15,000 a week; wagyu already exported to premium markets', region: 'Southern Africa', use: 'Buy out existing investors ahead of a scale-up', why: 'Affordable local protein and food security' },
+  { code: 'Tsavorite', ref: 'BOB-002', color: '#1F8A4C', industry: 'Mobility & travel tech: bus, rail and flight booking', amount: '$250k', terms: 'Pre-Series A', revenue: null, scale: 'Team of 52 across five African markets; 120+ bus operators on the platform', region: 'East Africa' },
+  { code: 'Tanzanite', ref: 'BOB-003', color: '#4B4FA8', industry: 'E-commerce utilities: cooking gas (LPG) and water delivery', amount: '$150k', terms: 'Bridge', revenue: null, scale: 'Network of micro-fulfilment hubs serving Nairobi', region: 'East Africa' }
+];
+// ---- Upcoming events. Add one as { date: 'Thu 18 Mar 2027', title: '…', place: 'Nairobi', href: 'https://…' } ----
+const EVENTS = [];
+const CONTACT = 'thebourseafrica@gmail.com';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const allIds = [];
 SECTIONS.forEach((s) => { allIds.push(s.id); s.subs.forEach((x) => allIds.push(x.id)); });
@@ -39,24 +58,17 @@ const $ = (id) => document.getElementById(id);
 const drawPanel = () => { $('panelSections').innerHTML = SECTIONS.map((s) => `<div class="pgroup"><a class="pparent" href="#${s.id}">${esc(s.name)}</a>${s.subs.length ? `<div class="psubs">${s.subs.map((x) => `<a href="#${x.id}">${esc(x.name)}</a>`).join('')}</div>` : ''}</div>`).join(''); };
 $('footSections').innerHTML += SECTIONS.map((s) => `<a href="#${s.id}">${esc(s.name)}</a>${s.subs.map((x) => `<a href="#${x.id}" style="padding-left:14px">${esc(x.name)}</a>`).join('')}`).join('');
 
-// tile wall
-const photo = (img, alt, kick, title, href) => `<a class="tile ph" href="${href}"><img src="${img}" alt="${esc(alt)}" loading="lazy"><span class="t"><span class="cap" style="font-size:10px;opacity:.85">${esc(kick)}</span><span class="h">${esc(title)}</span></span></a>`;
-const type = (bg, fg, kick, title, href) => `<a class="tile" href="${href}" style="background:${bg};color:${fg}"><span class="t"><span class="cap" style="font-size:10px;opacity:.85">${esc(kick)}</span><span class="h">${esc(title)}</span></span></a>`;
-const iph = (i) => photo(i.img, i.alt, i.kicker, i.short, i.href);
-const fill = (k) => ISSUES[k] ? iph(ISSUES[k]) : '';
-
-const card = (i, badge) => `<article class="card"><a class="img" ${lnk(i)}><img src="${i.img}" alt="${esc(i.alt)}" style="aspect-ratio:1" loading="lazy"><span class="badge cap">${esc(badge)}</span></a><div style="display:flex;justify-content:space-between;gap:12px"><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><span class="m" style="font-size:12px">${esc(i.date)}</span></div><a ${lnk(i)}><h3 class="h" style="font-size:27px;line-height:1.1">${esc(i.short)}</h3></a><p style="margin:0;color:var(--soft);font-size:17px">${esc(i.dek)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="pill dark cap" ${lnk(i)}>Read${i.ext ? ' ↗' : ''}</a></div></article>`;
 const item = (i) => `<a class="item" ${lnk(i)}><img src="${i.img}" alt="" loading="lazy"><span style="display:flex;flex-direction:column;gap:5px"><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><span class="h" style="font-size:23px;line-height:1.15">${esc(i.title)}</span><span style="font-size:16px;font-style:italic;color:var(--mute)">${esc(i.sub)}</span><span class="m" style="font-size:12px">${esc(i.by)}</span></span><span class="m meta" style="text-align:right">${esc(i.date)}<br>${esc(i.min)}${i.ext ? ' · Beehiiv ↗' : ''}</span></a>`;
 function renderData() {
 drawPanel();
-$('rowA').innerHTML = [fill(0), type('#7A2420', '#FBF8F1', '', 'Economics', '#economics'), fill(4), type('#F2EDE3', '#17140F', '', 'Business & Investments', '#business-investments'), fill(2), type('#7A2420', '#FBF8F1', '', 'Industries', '#industries'), type('#F2EDE3', '#17140F', '', 'Leaders', '#leaders'), photo('img/johannesburg.jpg', 'Johannesburg at sunset', 'Explore', 'Finance', '#finance')].join('');
-$('rowB').innerHTML = [type('#17140F', '#FBF8F1', 'Coming soon', 'Episodes', '#episodes'), fill(3), type('#E3DCCF', '#17140F', '', 'Case Studies', '#case-studies'), fill(1), type('#7A2420', '#FBF8F1', 'Library', 'Reading List', '#reading-list'), photo('img/lagos.jpg', 'Lagos Island', 'Economics', 'GeoEconomics', '#geoeconomics'), type('#17140F', '#FBF8F1', 'Transaction Advisory', 'Raise', '#raise')].join('');
-$('recent').innerHTML = ISSUES.slice(0, 3).map((i, n) => card(i, n ? i.date.split(' ')[0] + ' ' + i.date.split(' ').pop() : 'Latest')).join('');
+const L = ISSUES[0];
+$('leadMain').innerHTML = L ? `<a class="lead-a" ${lnk(L)}><span class="ph"><img src="${esc(L.img)}" alt="${esc(L.alt)}"></span><span class="meta2"><span class="cap k" style="font-size:11px">${esc(L.kicker)}</span><span class="m">${esc(L.date)}${L.min ? ' · ' + esc(L.min) : ''}</span></span><h3 class="h">${esc(L.title)}</h3><p>${esc(L.dek)}</p><span class="m">${esc(L.by)}</span></a>` : '';
+$('leadSide').innerHTML = ISSUES.slice(1, 5).map((i) => `<a class="side-i" ${lnk(i)}><span><span class="cap k" style="font-size:11px">${esc(i.kicker)}</span><h3 class="h">${esc(i.short)}</h3><span class="m" style="font-size:12px">${esc(i.date)}${i.min ? ' · ' + esc(i.min) : ''}</span></span><img src="${esc(i.img)}" alt="" loading="lazy"></a>`).join('');
 $('allList').innerHTML = ISSUES.map(item).join('');
 const cs = ISSUES.filter((i) => i.tags.includes('case-studies')).slice(0, 3);
 $('cases').innerHTML = cs.map((i) => `<a ${lnk(i)} style="display:flex;flex-direction:column;gap:12px"><img src="${i.img}" alt="${esc(i.alt)}" style="aspect-ratio:4/3" loading="lazy"><span class="cap" style="color:#BDB5AA;font-size:11px">${esc(i.date)} · ${esc(i.min)}</span><span class="h" style="font-size:28px;line-height:1.1">${esc(i.short)}</span><span style="font-style:italic;color:#D9D1C2">${esc(i.sub)}</span></a>`).join('') +
   (cs.length < 3 ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:4/3;border-radius:12px;border:1px dashed #5E5852;display:flex;align-items:center;justify-content:center"><span class="cap" style="color:#8A837B">In preparation</span></div><span class="cap" style="color:#BDB5AA;font-size:11px">Announced March 2025</span><span class="h" style="font-size:28px;line-height:1.1">Rwanda — Phoenix</span><span style="font-style:italic;color:#D9D1C2">Announced in The Coca-Cola Machine issue.</span></div>` : '');
-$('explore').innerHTML = SECTIONS.map((s) => `<div class="secrow"><a class="pill dark" href="#${s.id}">${esc(s.name)}</a>${s.subs.map((x) => `<a class="pill" href="#${x.id}">${esc(x.name)}</a>`).join('')}<span class="m" style="margin-left:auto">${plural(countFor(s.id))}</span></div>`).join('');
+$('explore').innerHTML = SECTIONS.map((s, n) => `<div class="desk"><div class="top"><span class="n">0${n + 1}</span><span class="m" style="font-size:12px">${plural(countFor(s.id))}</span></div><a href="#${s.id}"><h3 class="h">${esc(s.name)} <span class="ar">→</span></h3></a><p>${esc(s.line)}</p>${s.subs.length ? `<div class="subs">${s.subs.map((x) => `<a href="#${x.id}">${esc(x.name)}</a>`).join('')}</div>` : ''}</div>`).join('');
 $('books').innerHTML = BOOKS.map(([t, a, y, why, n]) => { const i = ISSUES.find((x) => x.slug === BUNDLED[n].slug) || BUNDLED[n]; return `<article style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;border-top:1px solid var(--rule);padding:28px 0"><div style="aspect-ratio:2/3;border-radius:8px;background:var(--ink);color:var(--bg);padding:12px;display:flex;flex-direction:column;justify-content:space-between"><span class="h" style="font-size:15px;line-height:1.1">${esc(t.split(':')[0])}</span><span class="ui" style="font-size:9px;color:#BDB5AA">${esc(a)}</span></div><div style="display:flex;flex-direction:column;gap:8px"><h2 class="h" style="font-size:28px;line-height:1.1">${esc(t)}</h2><span class="m" style="color:var(--ink)">${esc(a)} · ${esc(y)}</span><p style="margin:0;color:var(--soft)">${esc(why)}</p><a class="m" ${lnk(i)}>Read alongside: <span style="color:var(--ink);font-weight:500">${esc(i.short)}</span> →</a></div></article>`; }).join('');
 }
 renderData();
@@ -85,6 +97,80 @@ function runSearch(q) {
 $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); $('q2').value = $('q').value; location.hash = 'search'; runSearch($('q').value); });
 $('q2').addEventListener('input', () => runSearch($('q2').value));
 
+// ---- photos with data-u ----
+document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im.dataset.u); im.sizes = '100vw'; im.src = U(im.dataset.u, 1600); });
+
+// ---- city stage: cross-fades in step with the progress bars ----
+(function stage() {
+  const st = $('stage'); if (!st) return;
+  $('slides').innerHTML = CITIES.map((c, n) => `<figure class="slide${n ? '' : ' on'}"><img ${n ? 'data-' : ''}srcset="${SRCSET(c.id)}" sizes="100vw" ${n ? 'data-' : ''}src="${U(c.id, 1600)}" alt="${esc(c.alt)}"${n ? '' : ' fetchpriority="high"'}></figure>`).join('');
+  $('cities').innerHTML = CITIES.map((c, n) => `<button class="city${n ? '' : ' on'}" role="tab" aria-selected="${!n}" aria-label="Show ${esc(c.name)}">${esc(c.name)}<i><b></b></i></button>`).join('');
+  const slides = [...st.querySelectorAll('.slide')], btns = [...st.querySelectorAll('.city')];
+  const load = (n) => { const im = slides[n].querySelector('img'); if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
+  let cur = 0;
+  const go = (n) => {
+    n = (n + CITIES.length) % CITIES.length;
+    load(n).then(() => {
+      slides.forEach((s, k) => s.classList.toggle('on', k === n));
+      btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < n); b.setAttribute('aria-selected', k === n); });
+      void btns[n].offsetWidth; btns[n].classList.add('on');
+      cur = n; load((n + 1) % CITIES.length);
+      const bar = $('cities'); if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btns[n].offsetLeft - 22, behavior: 'smooth' });
+    });
+  };
+  btns.forEach((b, n) => { b.addEventListener('click', () => go(n)); b.querySelector('b').addEventListener('animationend', () => { if (n === cur) go(n + 1); }); });
+  addEventListener('load', () => load(1));
+  const pause = () => st.classList.toggle('paused', document.hidden || (st.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'));
+  document.addEventListener('visibilitychange', pause); st.addEventListener('focusin', pause); st.addEventListener('focusout', () => setTimeout(pause));
+})();
+
+// ---- The BOB ----
+const gem = (d) => `<span class="gem" style="background:${d.color}"></span>`;
+$('bobMini').innerHTML = DEALS.map((d) => `<span class="bm">${gem(d)}<span><span class="h" style="display:block">${esc(d.code)}</span><span class="m">${esc(d.industry.split(':')[0])} · ${esc(d.region)}</span></span><span class="amt">${esc(d.amount)}</span></span>`).join('');
+const row = (k, v) => `<dt>${k}</dt><dd${v ? '' : ' class="na"'}>${v ? esc(v) : 'On request'}</dd>`;
+$('bobList').innerHTML = DEALS.map((d) => `<article class="deal"><div class="deal-top"><span class="deal-code">${gem(d)}<span class="h">${esc(d.code.toUpperCase())}</span></span><span class="ref">${esc(d.ref)}</span></div><div class="deal-amt"><span class="h">${esc(d.amount)}</span><span class="m">${esc(d.terms)}</span></div><dl>${row('Industry', d.industry)}${row('Revenue', d.revenue)}${row('Scale', d.scale)}${row('Region', d.region)}${d.use ? row('Use of funds', d.use) : ''}${d.why ? row('Why it matters', d.why) : ''}</dl><button class="pill cap" type="button" data-deal="${esc(d.code)}">Request an introduction</button></article>`).join('');
+$('dealPick').innerHTML = DEALS.map((d) => `<label><input type="checkbox" name="deals" value="${esc(d.code)}"><span>${gem(d)}${esc(d.code)}</span></label>`).join('');
+
+// ---- events ----
+$('eventList').innerHTML = EVENTS.length ? EVENTS.map((e) => `<a class="ev" href="${esc(e.href || '#events')}"><span class="d">${esc(e.date)}</span><span><span class="h">${esc(e.title)}</span><span class="m" style="display:block">${esc(e.place || '')}</span></span><span class="pill cap">Details</span></a>`).join('')
+  : `<div class="evempty"><div><h3 class="h">Our next gatherings are being planned.</h3><p class="m" style="margin:10px 0 0;font-size:15px">Dates are announced here, and to subscribers first.</p></div><form class="sub" style="display:flex;flex-direction:column;gap:8px"><div class="inrow light"><label for="e4" class="sr">Email address</label><input id="e4" type="email" required placeholder="Email address" autocomplete="email"><button class="pill dark cap" style="height:46px">Notify me</button></div><span class="ok" aria-live="polite"></span></form></div>`;
+$('eventsHome').innerHTML = `<a href="#events" style="display:flex;justify-content:space-between;gap:16px;align-items:center"><span><span class="cap m" style="display:block;margin-bottom:6px">Upcoming events</span><span class="h" style="font-size:22px">${EVENTS.length ? esc(EVENTS[0].title) + ' · ' + esc(EVENTS[0].date) : 'Next dates announced to subscribers first'}</span></span><span>→</span></a>`;
+
+// ---- Bourse Ventures + event forms ----
+const vf = $('ventureForm');
+const setMode = (m) => { vf.dataset.mode = m; vf.querySelector(`input[name=type][value=${m}]`).checked = true; };
+setMode('raise');
+vf.querySelectorAll('input[name=type]').forEach((r) => r.addEventListener('change', () => setMode(r.value)));
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-deal]'), m = e.target.closest('[data-mode]');
+  if (d) { setMode('invest'); vf.querySelectorAll('input[name=deals]').forEach((c) => { if (c.value === d.dataset.deal) c.checked = true; }); if (location.hash === '#ventures-form') route(); else location.hash = 'ventures-form'; }
+  else if (m) setMode(m.dataset.mode);
+});
+const LABELS = { type: 'Enquiry', name: 'Name', email: 'Email', company: 'Company', website: 'Website', firm: 'Firm', investor_type: 'Investor type', industry: 'Industry', country: 'Country', stage: 'Stage', amount: 'Amount raising', instrument: 'Instrument', revenue: 'Annual revenue', pitch: 'The business and the raise', deck: 'Deck', ticket: 'Typical ticket', focus: 'Focus', deals: 'Deals of interest', date: 'Event date', services: 'Services', note: 'Note' };
+const KIND = { raise: 'Raising capital', invest: 'Investor', events: 'Event services' };
+const shown = (el) => (el.type === 'checkbox' ? el.closest('label') : el).offsetParent !== null;
+document.querySelectorAll('form[data-kind]').forEach((f) => f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const ok = f.querySelector('.ok');
+  f.querySelectorAll('.bad').forEach((el) => el.classList.remove('bad'));
+  const bad = [...f.querySelectorAll('[required]')].filter((el) => shown(el) && (el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()))));
+  if (bad.length) { bad.forEach((el) => el.classList.add('bad')); bad[0].focus(); ok.textContent = 'Please complete the highlighted fields.'; return; }
+  const data = { type: f.dataset.kind === 'events' ? 'events' : f.dataset.mode };
+  [...f.elements].forEach((el) => { if (!el.name || el.name === 'type' || el.name === 'agree' || !shown(el)) return; if (el.type === 'checkbox') { if (el.checked) (data[el.name] = data[el.name] || []).push(el.value); } else if (el.value.trim()) data[el.name] = el.value.trim(); });
+  const mail = () => {
+    const body = Object.entries(data).map(([k, v]) => (LABELS[k] || k) + ': ' + (k === 'type' ? KIND[v] : [].concat(v).join(', '))).join('\n');
+    location.href = `mailto:${CONTACT}?subject=${encodeURIComponent((data.type === 'events' ? 'Event enquiry' : 'Bourse Ventures · ' + KIND[data.type]) + ' — ' + data.name)}&body=${encodeURIComponent(body)}`;
+    ok.textContent = 'Your email app has opened with your details. Press send and we’ll take it from there.';
+  };
+  if (!API) { mail(); return; }
+  ok.textContent = 'Sending…';
+  fetch(API + '/raise', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then((r) => { if (r.status === 503) return mail(); if (!r.ok) throw new Error(r.status); ok.textContent = 'Thank you. We’ll be in touch personally.'; f.reset(); if (f === vf) setMode(data.type); })
+    .catch(() => { ok.textContent = 'That didn’t go through. Please try again, or email ' + CONTACT + '.'; });
+}));
+document.querySelectorAll('.inp').forEach((el) => el.addEventListener('input', () => el.classList.remove('bad')));
+document.querySelectorAll('.agree input').forEach((el) => el.addEventListener('change', () => el.classList.remove('bad')));
+
 // subscribe forms (completed on Beehiiv)
 document.querySelectorAll('form.sub').forEach((f) => f.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -98,16 +184,6 @@ document.querySelectorAll('form.sub').forEach((f) => f.addEventListener('submit'
     .catch(() => { ok.textContent = 'That didn’t work. Please try again in a moment.'; });
 }));
 
-document.getElementById('raiseForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const f = e.target, ok = document.getElementById('raiseOk');
-  if (!API) { ok.textContent = 'Introductions open when the site launches.'; return; }
-  const data = Object.fromEntries(new FormData(f).entries());
-  ok.textContent = 'Sending…';
-  fetch(API + '/raise', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-    .then((r) => { ok.textContent = r.ok ? 'Thank you. We’ll be in touch shortly.' : 'That didn’t go through. Please try again.'; if (r.ok) f.reset(); })
-    .catch(() => { ok.textContent = 'That didn’t go through. Please try again.'; });
-});
 // menu
 const panel = $('panel'), menuBtn = $('menuBtn');
 const setMenu = (open) => { panel.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu'; };
@@ -115,11 +191,15 @@ menuBtn.addEventListener('click', () => setMenu(!panel.classList.contains('open'
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 // router
-const VIEWS = { home: 'v-home', about: 'v-about', 'reading-list': 'v-reading-list', episodes: 'v-episodes', 'through-the-turbulence': 'v-article', search: 'v-search', raise: 'v-raise' };
+const VIEWS = { home: 'v-home', about: 'v-about', 'reading-list': 'v-reading-list', episodes: 'v-episodes', 'through-the-turbulence': 'v-article', search: 'v-search', ventures: 'v-ventures', community: 'v-community', all: 'v-all' };
+const ANCHORS = { 'ventures-form': 'ventures', bob: 'ventures', events: 'community', 'event-services': 'community', 'event-form': 'community' };
+const ALIAS = { raise: 'ventures', 'raise-form': 'ventures-form' };
+const TITLES = { 'v-home': 'The Bourse, Stay Curious', 'v-ventures': 'Bourse Ventures — The Bourse', 'v-community': 'Community — The Bourse', 'v-all': 'All issues — The Bourse' };
 function route() {
-  const h = location.hash.slice(1);
-  if (h === 'raise-form') { if (!document.getElementById('v-raise').classList.contains('on')) { location.hash = 'raise'; setTimeout(() => document.getElementById('raise-form').scrollIntoView(), 50); } setMenu(false); return; }
-  if (h === 'subscribe' || h === 'all') { setMenu(false); if (!document.getElementById('v-home').classList.contains('on') && h === 'all') { location.hash = 'home'; } return; }
+  let h = location.hash.slice(1);
+  if (ALIAS[h]) { h = ALIAS[h]; history.replaceState(null, '', '#' + h); }
+  if (h === 'subscribe') { setMenu(false); return; }
+  if (ANCHORS[h]) { const v = 'v-' + ANCHORS[h], el = $(h); document.querySelectorAll('.view').forEach((x) => x.classList.toggle('on', x.id === v)); setMenu(false); document.title = TITLES[v]; requestAnimationFrame(() => scrollTo({ top: el.getBoundingClientRect().top + scrollY - 84, behavior: 'smooth' })); return; }
   if (h.startsWith('p-')) { document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === 'v-post')); setMenu(false); window.scrollTo(0, 0); showPost(h.slice(2)); return; }
   let view = VIEWS[h] || (allIds.includes(h) ? 'v-section' : 'v-home');
   if (view === 'v-section') showSection(h);
@@ -127,7 +207,7 @@ function route() {
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === view));
   setMenu(false);
   window.scrollTo(0, 0);
-  document.title = (view === 'v-home' ? 'The Bourse, Stay Curious' : (view === 'v-section' ? nameOf(h) : (document.querySelector('#' + view + ' h1') || {}).textContent) + ' — The Bourse');
+  document.title = TITLES[view] || ((view === 'v-section' ? nameOf(h) : (document.querySelector('#' + view + ' h1') || {}).textContent) + ' — The Bourse');
 }
 addEventListener('hashchange', route);
 route();

@@ -8,6 +8,7 @@
 <meta name="bourse-api" content="/api">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Geist:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,7 +26,6 @@
     <div class="right">
       <button class="pill cap" id="menuBtn" aria-expanded="false" aria-controls="panel">Menu</button>
       <a class="pill dark cap" href="#subscribe">Subscribe</a>
-      <a class="pill cap hide-m" href="#raise" style="border-color:var(--ox);color:var(--ox)">Raise</a>
     </div>
   </div>
   <div class="panel" id="panel">
@@ -39,93 +39,121 @@
       <span class="plabel">Explore</span>
       <div class="ptree" id="panelSections"></div>
     </nav>
-    <a class="praise" href="#raise">
-      <span class="plabel" style="color:#C9958F">Transaction Advisory</span>
-      <span class="h" style="font-size:34px;line-height:1">Raise</span>
-      <span class="ui" style="font-size:14px;line-height:1.5;color:#D9D1C2">Matchmaking between companies raising capital and the investors looking for them.</span>
-      <span class="cap" style="font-size:11px;margin-top:auto">Request an introduction →</span>
-    </a>
+    <nav class="pcol" aria-label="More">
+      <span class="plabel">More</span>
+      <a class="plink" href="#community">Community</a>
+      <div class="psubs" style="margin-bottom:10px"><a href="#events">Upcoming events</a><a href="#event-services">Event services</a></div>
+      <a class="plink" href="#ventures">Bourse Ventures</a>
+      <div class="psubs"><a href="#bob">The BOB</a><a href="#ventures-form">Submit your raise</a></div>
+    </nav>
   </div>
 </header>
 
 <main>
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="wall" aria-label="Stories and sections"><div class="row a" id="rowA"></div><div class="row b" id="rowB"></div></div>
-
-  <div class="hero">
-    <img src="img/hero-nairobi.jpg" alt="Nairobi's central business district under storm clouds">
-    <div class="veil" aria-hidden="true"></div>
-    <div class="copy">
-      <h1 class="h">Every market<br>has a story</h1>
-      <p>The Bourse tells the stories behind the companies, deals and economies shaping emerging markets.</p>
-      <a class="pill cap" href="#about" style="margin-top:6px">About The Bourse</a>
+  <div class="stage" id="stage" aria-roledescription="carousel" aria-label="African cities">
+    <div class="slides" id="slides"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="cities" id="cities" role="tablist" aria-label="Choose a city"></div>
+    <div class="stage-copy">
+      <div>
+        <span class="cap kick">The Bourse, Stay Curious</span>
+        <h1 class="h">Every market<br>has a story.</h1>
+      </div>
+      <div class="stage-side">
+        <p>The stories behind the companies, deals and economies shaping Africa and emerging markets.</p>
+        <form class="sub glass">
+          <label for="e1" class="sr">Email address</label>
+          <input id="e1" type="email" required placeholder="Your email address" autocomplete="email">
+          <button class="pill cap">Subscribe</button>
+          <span class="ok" aria-live="polite"></span>
+        </form>
+      </div>
     </div>
-    <span class="cap credit">Nairobi, Kenya</span>
-    <form class="news sub">
-      <span class="cap m">Subscribe</span>
-      <span class="ui" style="font-size:14px;color:var(--soft)">Join our growing community of sharp minds making sense of business, markets and the world around them.</span>
-      <div class="inrow"><label class="m" for="e1" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label><input id="e1" type="email" required placeholder="Email address" autocomplete="email"><button class="go" aria-label="Subscribe">→</button></div>
-      <span class="ok" aria-live="polite"></span>
-    </form>
   </div>
 
-  <div class="w three sec" style="padding-bottom:72px">
-    <figure style="margin:0"><span class="cap m">The Bourse</span><blockquote class="h" style="margin:12px 0 0;font-size:22px;line-height:1.35">Analysis and insight into emerging markets, for business leaders, investors and policymakers.</blockquote></figure>
-    <figure style="margin:0"><blockquote class="h" style="margin:0;font-size:22px;line-height:1.35">“These articles are such a goldmine of insights.”</blockquote><figcaption class="m" style="margin-top:10px">Esther Maseno, reader</figcaption></figure>
-    <figure style="margin:0"><blockquote class="h" style="margin:0;font-size:22px;line-height:1.35">“Coca-Cola isn’t just a drink; it’s an institution.”</blockquote><figcaption class="m" style="margin-top:10px">From The Coca-Cola Machine</figcaption></figure>
+  <div class="w sec">
+    <div class="head"><h2 class="h">Latest</h2><a class="cap m" href="#all">All issues →</a></div>
+    <div class="lead">
+      <div id="leadMain"></div>
+      <div id="leadSide"></div>
+    </div>
   </div>
 
-  <div class="w" style="padding-bottom:96px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px"><h2 class="h" style="font-size:40px">Recent issues</h2><a class="cap m" href="#all">All issues →</a></div>
-    <div class="cards" id="recent"></div>
+  <div class="w" style="padding-bottom:104px">
+    <div class="head"><h2 class="h">Explore</h2><span class="m">Six desks, one curiosity.</span></div>
+    <div class="secs" id="explore"></div>
   </div>
 
   <div class="band dark">
     <div class="w">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px">
-        <div><span class="cap" style="color:#C9958F">Case Studies</span><h2 class="h" style="font-size:48px;line-height:1;margin-top:10px">The definitive stories.</h2></div>
+      <div class="head" style="align-items:flex-end;margin-bottom:36px">
+        <div><span class="cap" style="color:#C9958F">Case Studies</span><h2 class="h" style="font-size:clamp(36px,4.4vw,56px);line-height:1;margin-top:12px">The definitive stories.</h2></div>
         <span class="m" style="color:#BDB5AA;max-width:380px">How companies and institutions that shaped their markets were built, where they faltered, and what anyone can learn from them.</span>
       </div>
       <div class="three" id="cases"></div>
     </div>
   </div>
 
+  <figure class="w quote">
+    <blockquote class="h">“These articles are such a goldmine of insights.”</blockquote>
+    <figcaption class="m">Esther Maseno, reader</figcaption>
+  </figure>
 
-  <div class="w sec" style="padding-bottom:0">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;border:1px solid var(--rule);border-radius:16px;padding:clamp(28px,4vw,56px)">
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <span class="cap k">Raise · Transaction Advisory</span>
-        <h2 class="h" style="font-size:44px;line-height:1.02">Raising capital? Looking for deals? We make the introduction.</h2>
-        <p style="margin:0;color:var(--soft)">Raise is The Bourse’s transaction advisory arm. Today we match companies raising capital with investors looking for opportunities. More services will follow.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><a class="pill dark cap" href="#raise">Explore Raise</a><a class="pill cap" href="#raise-form">Request an introduction</a></div>
-      </div>
-      <div style="display:grid;gap:12px">
-        <a href="#raise" style="background:var(--stone);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:6px"><span class="cap m">For companies</span><span class="h" style="font-size:24px">Raising capital</span><span class="m">Meet investors whose mandate fits your business.</span></a>
-        <a href="#raise" style="background:var(--stone);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:6px"><span class="cap m">For investors</span><span class="h" style="font-size:24px">Finding opportunities</span><span class="m">Meet companies that match what you invest in.</span></a>
-      </div>
+  <div class="w duo">
+    <a href="#reading-list" class="duo-a">
+      <img src="img/lagos.jpg" alt="Lagos Island from above" loading="lazy">
+      <span class="duo-t"><span class="cap">Reading List</span><span class="h">The shelf behind the analysis.</span><span class="cap" style="font-size:11px">Open the Reading List →</span></span>
+    </a>
+    <a href="#episodes" class="duo-b">
+      <span class="cap">Episodes · Coming soon</span><span class="h">The case studies, in conversation.</span><span class="cap" style="font-size:11px">Learn more →</span>
+    </a>
+  </div>
+
+  <div class="w sec comm">
+    <div class="comm-l">
+      <span class="cap k">Community</span>
+      <h2 class="h">Where capital meets conversation.</h2>
+      <p>Founders, operators and investors talking about finance, investments and fundraising. We host our own gatherings and help others run theirs.</p>
+      <div class="chips"><span>Finance</span><span>Investments</span><span>Fundraising</span><span>Capital markets</span><span>Deals</span></div>
+      <div class="btns"><a class="pill dark cap" href="#community">Join the community</a><a class="pill cap" href="#events">Upcoming events</a></div>
+    </div>
+    <div class="comm-r">
+      <span class="cap m">Event services</span>
+      <a class="svc" href="#event-services"><span class="n">01</span><span class="h">Event Moderation</span><span class="ar">→</span></a>
+      <a class="svc" href="#event-services"><span class="n">02</span><span class="h">Panel Building</span><span class="ar">→</span></a>
+      <a class="svc" href="#event-services"><span class="n">03</span><span class="h">Event Experience Curation &amp; Delivery</span><span class="ar">→</span></a>
+      <div class="next" id="eventsHome"></div>
     </div>
   </div>
+
+  <div class="vband">
+    <img data-u="1525946159414-20188b278a0a" alt="Cape Town's city centre and harbour at golden hour" loading="lazy">
+    <div class="veil" aria-hidden="true"></div>
+    <div class="vband-in">
+      <div class="vband-l">
+        <span class="cap" style="color:#E8C9A6">Bourse Ventures</span>
+        <h2 class="h">Where good deals meet the right capital.</h2>
+        <p>Our transaction arm introduces companies raising capital to the angels and venture investors in The Bourse community.</p>
+        <div class="btns"><a class="pill cap" href="#ventures">Explore Bourse Ventures</a><a class="pill cap ghost" href="#ventures-form">Submit your raise</a></div>
+      </div>
+      <a class="bobmini" href="#bob">
+        <span class="bobmini-h"><span class="cap">The BOB</span><span class="m">Bourse Order Book</span></span>
+        <span id="bobMini"></span>
+        <span class="cap" style="font-size:11px;margin-top:4px">View all deals →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ALL ISSUES -->
+<section class="view" id="v-all">
   <div class="w sec">
-    <h2 class="h" style="font-size:40px;margin-bottom:24px">Explore</h2>
-    <div id="explore"></div>
-  </div>
-
-  <div class="w" id="all" style="padding-bottom:96px">
-    <h2 class="h" style="font-size:40px">All issues</h2>
-    <p class="m" style="margin:6px 0 20px">Every issue of The Bourse since April 2024.</p>
+    <a class="cap m" href="#home">← Home</a>
+    <h1 class="h" style="font-size:clamp(44px,6vw,76px);line-height:.98;margin-top:18px">All issues</h1>
+    <p class="m" style="margin:10px 0 28px">Every issue of The Bourse since April 2024.</p>
     <div class="list" id="allList"></div>
-  </div>
-
-  <div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;padding-bottom:96px">
-    <a href="#reading-list" style="position:relative;border-radius:16px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;color:var(--bg);grid-column:span 2">
-      <img src="img/lagos.jpg" alt="Lagos Island from above" style="position:absolute;inset:0;height:100%;border-radius:0;object-position:center 30%">
-      <span style="position:absolute;inset:0;background:rgba(15,13,10,.42)"></span>
-      <span style="position:relative;padding:32px;display:flex;flex-direction:column;gap:10px"><span class="cap">Reading List</span><span class="h" style="font-size:36px;line-height:1.08">The shelf behind the analysis.</span><span class="cap" style="font-size:11px">Open the Reading List →</span></span>
-    </a>
-    <a href="#episodes" style="border-radius:16px;background:var(--ox);color:var(--bg);padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:320px">
-      <span class="cap">Episodes · Coming soon</span><span class="h" style="font-size:32px;line-height:1.1">The case studies, in conversation.</span><span class="cap" style="font-size:11px">Learn more →</span>
-    </a>
   </div>
 </section>
 
@@ -260,49 +288,149 @@
 </section>
 
 
-<!-- RAISE -->
-<section class="view" id="v-raise">
-  <div class="hero" style="min-height:min(560px,78vh)">
-    <img src="img/johannesburg.jpg" alt="A city skyline at golden hour">
-    <div class="veil" aria-hidden="true"></div>
-    <div class="copy" style="padding-bottom:110px">
-      <span class="cap">Transaction Advisory from The Bourse</span>
-      <h1 class="h">Raise</h1>
-      <p>We connect companies raising capital with investors looking for the right opportunity.</p>
-      <a class="pill cap" href="#raise-form" style="margin-top:6px">Request an introduction</a>
+<!-- BOURSE VENTURES -->
+<section class="view" id="v-ventures">
+  <div class="stage short">
+    <div class="slides"><figure class="slide on"><img data-u="1525946159414-20188b278a0a" loading="lazy" alt="Cape Town's city centre and harbour at golden hour"></figure></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="stage-copy">
+      <div>
+        <span class="cap kick">Bourse Ventures · Cape Town to Cairo</span>
+        <h1 class="h">Bourse Ventures</h1>
+      </div>
+      <div class="stage-side">
+        <p>Where good deals meet the right capital. We introduce companies raising capital to the angels and venture investors in our community.</p>
+        <div class="btns"><a class="pill cap" href="#ventures-form">Submit your raise</a><a class="pill cap ghost" href="#bob">View the BOB</a></div>
+      </div>
     </div>
   </div>
+
   <div class="w sec">
-    <div class="three">
-      <div style="grid-column:span 2;display:flex;flex-direction:column;gap:16px">
-        <span class="cap k">What we do today</span>
-        <h2 class="h" style="font-size:40px;line-height:1.05">Matchmaking</h2>
-        <p style="margin:0;font-size:19px;color:var(--soft)">Raise is The Bourse’s transaction advisory arm. We start with what matters most in any transaction: putting the right parties in the same room. Companies tell us what they are raising and why; investors tell us what they look for; we make the introductions where the fit is real.</p>
+    <div class="pos">
+      <div class="pos-h"><span class="cap k">Our position</span><h2 class="h">Close to the markets. Close to the deals. Close to the capital.</h2></div>
+      <div class="pos-g">
+        <div><span class="n">01</span><h3 class="h">Deep market knowledge</h3><p>We understand a handful of African economies, industries and markets in depth. Studying them is our day job.</p></div>
+        <div><span class="n">02</span><h3 class="h">A view of the deal flow</h3><p>In the course of our work we meet some very good companies, deals and transactions.</p></div>
+        <div><span class="n">03</span><h3 class="h">A community of capital</h3><p>Our community brings together angel investors and venture capital players looking for exactly those opportunities.</p></div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <div style="border-radius:12px;background:var(--ink);color:var(--bg);padding:22px"><div class="cap" style="color:#C9958F">Live now</div><div class="h" style="font-size:24px;margin-top:6px">Matchmaking</div></div>
-        <div style="border-radius:12px;border:1px dashed #CFC6B5;padding:22px"><div class="cap m">Coming later</div><div class="h" style="font-size:24px;margin-top:6px">Further advisory services</div></div>
-      </div>
-    </div>
-    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:64px">
-      <div style="background:var(--stone);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><span class="cap m">For companies</span><h3 class="h" style="font-size:28px">Raising capital</h3><p style="margin:0;color:var(--soft)">Tell us about your business, the round and the kind of partner you want. We introduce you to investors whose focus matches.</p></div>
-      <div style="background:var(--stone);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><span class="cap m">For investors</span><h3 class="h" style="font-size:28px">Finding opportunities</h3><p style="margin:0;color:var(--soft)">Tell us your mandate — sector, stage, size, geography. We bring you companies that fit it.</p></div>
-      <div style="background:var(--stone);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px"><span class="cap m">Why The Bourse</span><h3 class="h" style="font-size:28px">Context first</h3><p style="margin:0;color:var(--soft)">The same curiosity behind our analysis of companies and markets goes into every introduction.</p></div>
+      <p class="pos-s h">Bourse Ventures is structured to take advantage of this unique position.</p>
     </div>
   </div>
-  <div class="w" id="raise-form" style="padding-bottom:96px">
-    <form id="raiseForm" style="border:1px solid var(--rule);border-radius:16px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px 24px">
-      <div style="grid-column:1/-1"><h2 class="h" style="font-size:36px">Request an introduction</h2><p class="m" style="margin:8px 0 0">Tell us a little about you. We reply personally.</p></div>
-      <fieldset style="grid-column:1/-1;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px"><legend class="m" style="margin-bottom:8px;color:var(--ink);font-weight:500">I am</legend>
-        <label class="pill"><input type="radio" name="side" value="company" checked> Raising capital</label>
-        <label class="pill"><input type="radio" name="side" value="investor"> An investor</label>
-      </fieldset>
-      <label class="m" style="display:flex;flex-direction:column;gap:6px;color:var(--ink)">Full name<input required name="name" autocomplete="name" style="height:48px;border:1px solid #D6CEC0;border-radius:10px;padding:0 14px;background:#fff"></label>
-      <label class="m" style="display:flex;flex-direction:column;gap:6px;color:var(--ink)">Email<input required type="email" name="email" autocomplete="email" style="height:48px;border:1px solid #D6CEC0;border-radius:10px;padding:0 14px;background:#fff"></label>
-      <label class="m" style="display:flex;flex-direction:column;gap:6px;color:var(--ink)">Organisation<input name="org" autocomplete="organization" style="height:48px;border:1px solid #D6CEC0;border-radius:10px;padding:0 14px;background:#fff"></label>
-      <label class="m" style="display:flex;flex-direction:column;gap:6px;color:var(--ink)">Sector and stage<input name="focus" placeholder="e.g. Fintech, Series A" style="height:48px;border:1px solid #D6CEC0;border-radius:10px;padding:0 14px;background:#fff"></label>
-      <label class="m" style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;color:var(--ink)">What are you looking for?<textarea name="msg" rows="4" style="border:1px solid #D6CEC0;border-radius:10px;padding:12px 14px;background:#fff;font:16px 'Geist',sans-serif;resize:vertical"></textarea></label>
-      <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px"><button class="pill dark cap" type="submit">Send request</button><span class="ok" id="raiseOk" aria-live="polite"></span></div>
+
+  <div class="band dark">
+    <div class="w how">
+      <div>
+        <span class="cap" style="color:#C9958F">How we work</span>
+        <h2 class="h">Introductions, on a success fee.</h2>
+        <p>Today, Bourse Ventures does one thing: matchmaking. We introduce companies raising capital to investors whose mandate fits, and we are paid a success fee only when a transaction closes. More services will follow.</p>
+        <div class="status"><span class="live">Now · Introductions &amp; matchmaking</span><span class="later">Later · Further advisory services</span></div>
+      </div>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>Tell us about your raise</b>The round, the business and the kind of partner you want.</span></li>
+        <li><span class="n">2</span><span><b>We find the fit</b>We match you against the mandates of investors in our community.</span></li>
+        <li><span class="n">3</span><span><b>We make the introduction</b>Warm, considered and to the right person.</span></li>
+        <li><span class="n">4</span><span><b>Success fee on close</b>We are paid only when the transaction completes.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="w sec" id="bob">
+    <div class="head" style="align-items:flex-end">
+      <div><span class="cap k">Bourse Order Book</span><h2 class="h" style="font-size:clamp(48px,6vw,84px);line-height:.95;margin-top:10px">The BOB</h2></div>
+      <p class="m" style="max-width:420px;margin:0">Live mandates from across the continent. Each deal carries the name of an African gemstone; company details are shared with qualified investors under NDA.</p>
+    </div>
+    <div class="bob" id="bobList"></div>
+  </div>
+
+  <div class="w" id="ventures-form" style="padding-bottom:104px">
+    <div class="formwrap">
+      <div class="form-art">
+        <img data-u="1774887678592-4ab8260f3b94" alt="Table Mountain above Cape Town at dawn" loading="lazy">
+        <div class="form-art-t"><span class="cap">Bourse Ventures</span><span class="h">One short form. A personal reply.</span><span class="m" style="color:#E9E2D6">Tell us about your raise, or about your mandate.</span></div>
+      </div>
+      <form id="ventureForm" data-kind="venture" novalidate>
+        <div class="seg" role="radiogroup" aria-label="I am">
+          <label><input type="radio" name="type" value="raise" checked><span>I’m raising capital</span></label>
+          <label><input type="radio" name="type" value="invest"><span>I’m an investor</span></label>
+        </div>
+        <fieldset><legend class="cap m">About you</legend>
+          <div class="grid2">
+            <label class="fld">Full name<input class="inp" name="name" required autocomplete="name"></label>
+            <label class="fld">Email<input class="inp" type="email" name="email" required autocomplete="email"></label>
+            <label class="fld" data-for="raise">Company<input class="inp" name="company" required autocomplete="organization"></label>
+            <label class="fld" data-for="raise">Website<input class="inp" name="website" type="url" placeholder="https://"></label>
+            <label class="fld" data-for="invest">Firm or fund<input class="inp" name="firm" autocomplete="organization" placeholder="Or ‘Angel’"></label>
+            <label class="fld" data-for="invest">Investor type<select class="inp" name="investor_type"><option value="">Choose…</option><option>Angel investor</option><option>Venture capital</option><option>Private equity</option><option>Family office</option><option>Development finance</option><option>Corporate</option><option>Other</option></select></label>
+          </div>
+        </fieldset>
+        <fieldset data-for="raise"><legend class="cap m">About the raise</legend>
+          <div class="grid2">
+            <label class="fld">Industry<select class="inp" name="industry" required><option value="">Choose…</option><option>Agriculture &amp; food</option><option>Consumer &amp; retail</option><option>Energy &amp; utilities</option><option>Financial services &amp; fintech</option><option>Health</option><option>Industrials &amp; manufacturing</option><option>Logistics &amp; mobility</option><option>Media &amp; technology</option><option>Real estate &amp; infrastructure</option><option>Other</option></select></label>
+            <label class="fld">Country of operation<input class="inp" name="country" required placeholder="e.g. Kenya"></label>
+            <label class="fld">Stage<select class="inp" name="stage" required><option value="">Choose…</option><option>Pre-seed</option><option>Seed</option><option>Pre-Series A</option><option>Series A</option><option>Series B and later</option><option>Growth / private equity</option><option>Bridge</option><option>Project or asset finance</option></select></label>
+            <label class="fld">Amount raising (USD)<select class="inp" name="amount" required><option value="">Choose…</option><option>Under $250k</option><option>$250k – $1M</option><option>$1M – $5M</option><option>$5M – $20M</option><option>$20M – $50M</option><option>Over $50M</option></select></label>
+            <label class="fld">Instrument<select class="inp" name="instrument"><option value="">Choose…</option><option>Equity</option><option>Debt</option><option>Convertible / SAFE</option><option>Equity and debt</option><option>Not sure yet</option></select></label>
+            <label class="fld">Annual revenue (USD)<select class="inp" name="revenue"><option value="">Choose…</option><option>Pre-revenue</option><option>Under $250k</option><option>$250k – $1M</option><option>$1M – $5M</option><option>$5M – $20M</option><option>Over $20M</option></select></label>
+          </div>
+          <label class="fld">In one or two sentences, what does the business do and what is the money for?<textarea class="inp" name="pitch" rows="3" maxlength="600" required></textarea></label>
+          <label class="fld"><span>Deck link <span class="m">(optional)</span></span><input class="inp" name="deck" type="url" placeholder="DocSend, Google Drive, Dropbox…"></label>
+        </fieldset>
+        <fieldset data-for="invest"><legend class="cap m">Your mandate</legend>
+          <div class="grid2">
+            <label class="fld">Typical ticket (USD)<select class="inp" name="ticket"><option value="">Choose…</option><option>Under $50k</option><option>$50k – $250k</option><option>$250k – $1M</option><option>$1M – $5M</option><option>Over $5M</option></select></label>
+            <label class="fld">Sectors and geographies<input class="inp" name="focus" placeholder="e.g. Fintech, East Africa"></label>
+          </div>
+          <div class="fld"><span>Deals in the BOB you would like to hear about <span class="m">(optional)</span></span><div class="chips pick" id="dealPick"></div></div>
+          <label class="fld">Anything else?<textarea class="inp" name="note" rows="3" maxlength="1200"></textarea></label>
+        </fieldset>
+        <label class="agree"><input type="checkbox" name="agree" required> <span data-for="raise">I understand Bourse Ventures works on a success fee, payable only if a transaction closes.</span><span data-for="invest">I’m happy to receive deal introductions from Bourse Ventures.</span></label>
+        <div class="send"><button class="pill dark cap" type="submit">Send</button><span class="ok" aria-live="polite"></span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="view" id="v-community">
+  <div class="w sec" style="padding-bottom:56px">
+    <span class="cap k">Community</span>
+    <h1 class="h" style="font-size:clamp(48px,7vw,104px);line-height:.94;letter-spacing:-.025em;margin-top:18px;max-width:1000px">Where capital meets conversation.</h1>
+    <p style="font-size:21px;color:var(--soft);max-width:660px;margin:22px 0 0">The Bourse community brings together founders, operators and investors around one set of subjects: finance, investments, fundraising and the markets they move.</p>
+    <div class="chips" style="margin-top:26px"><span>Finance</span><span>Investments</span><span>Fundraising</span><span>Capital markets</span><span>Deals</span></div>
+  </div>
+
+  <div class="w" id="events" style="padding-bottom:96px">
+    <div class="head"><h2 class="h">Upcoming events</h2><span class="m">Hosted by The Bourse</span></div>
+    <div id="eventList"></div>
+  </div>
+
+  <div class="band" id="event-services" style="background:var(--stone)">
+    <div class="w">
+      <div class="head" style="align-items:flex-end;margin-bottom:40px"><div><span class="cap k">Event services</span><h2 class="h" style="font-size:clamp(36px,4.4vw,56px);line-height:1;margin-top:12px">Running an event on capital?<br>We can help.</h2></div><span class="m" style="max-width:380px">For conferences, summits, launches and private roundtables on finance, investment and fundraising.</span></div>
+      <div class="svcs">
+        <div><span class="n">01</span><h3 class="h">Event Moderation</h3><p>Prepared, sharp and fair moderation for panels, fireside chats and roundtables, so every conversation earns its time on stage.</p></div>
+        <div><span class="n">02</span><h3 class="h">Panel Building</h3><p>We shape the question and assemble the voices to answer it: founders, investors, operators and policymakers.</p></div>
+        <div><span class="n">03</span><h3 class="h">Event Experience Curation &amp; Delivery</h3><p>From theme and programme to the room, the run of show and the follow-up, we curate and deliver the whole experience.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="w sec" id="event-form">
+    <form class="formcard" id="eventForm" data-kind="events" novalidate>
+      <div><h2 class="h" style="font-size:40px;line-height:1.05">Tell us about your event.</h2><p class="m" style="margin:8px 0 0">We reply personally.</p></div>
+      <div class="grid2">
+        <label class="fld">Full name<input class="inp" name="name" required autocomplete="name"></label>
+        <label class="fld">Email<input class="inp" type="email" name="email" required autocomplete="email"></label>
+        <label class="fld">Organisation<input class="inp" name="company" autocomplete="organization"></label>
+        <label class="fld">Event date<input class="inp" name="date" placeholder="e.g. March 2027"></label>
+      </div>
+      <div class="fld">What do you need?<div class="chips pick">
+        <label><input type="checkbox" name="services" value="Event Moderation"><span>Event Moderation</span></label>
+        <label><input type="checkbox" name="services" value="Panel Building"><span>Panel Building</span></label>
+        <label><input type="checkbox" name="services" value="Experience Curation &amp; Delivery"><span>Experience Curation &amp; Delivery</span></label>
+      </div></div>
+      <label class="fld">About the event<textarea class="inp" name="note" rows="4" maxlength="1500" required></textarea></label>
+      <div class="send"><button class="pill dark cap" type="submit">Send</button><span class="ok" aria-live="polite"></span></div>
     </form>
   </div>
 </section>
@@ -333,8 +461,8 @@
     <div style="display:flex;flex-direction:column;gap:12px"><img src="img/logo.svg" alt="The Bourse" style="height:26px;width:auto;align-self:flex-start;border-radius:0"><span class="m">© 2026 The Bourse, Stay Curious</span></div>
     <nav class="m" aria-label="The Bourse"><span class="cap">The Bourse</span><a href="#home">Home</a><a href="#about">About</a><a href="#reading-list">Reading List</a><a href="#episodes">Episodes</a></nav>
     <nav class="m" aria-label="Explore" id="footSections"><span class="cap">Explore</span></nav>
-    <nav class="m" aria-label="Raise"><span class="cap">Raise</span><a href="#raise">Transaction Advisory</a><a href="#raise">Matchmaking</a><a href="#raise-form">Request an introduction</a></nav>
-    <nav class="m" aria-label="Community"><span class="cap">Community</span><a href="#subscribe">Mailing list</a><a href="https://x.com/TheBourseAfrica">X — @TheBourseAfrica</a><a href="https://www.linkedin.com/company/the-bourse-africa/">LinkedIn</a><a href="https://bourse-newsletter.beehiiv.com/">Newsletter archive ↗</a></nav>
+    <nav class="m" aria-label="Community"><span class="cap">Community</span><a href="#events">Upcoming events</a><a href="#event-services">Event services</a><a href="#subscribe">Mailing list</a><a href="https://x.com/TheBourseAfrica">X — @TheBourseAfrica</a><a href="https://www.linkedin.com/company/the-bourse-africa/">LinkedIn</a></nav>
+    <nav class="m" aria-label="Bourse Ventures"><span class="cap">Bourse Ventures</span><a href="#ventures">About Bourse Ventures</a><a href="#bob">The BOB</a><a href="#ventures-form">Submit your raise</a><a href="#ventures-form" data-mode="invest">Request an introduction</a></nav>
   </div>
 </footer>
 
