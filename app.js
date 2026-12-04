@@ -3,7 +3,7 @@ const BH = 'https://bourse-newsletter.beehiiv.com/';
 const API = (document.querySelector('meta[name=bourse-api]') || {}).content || '';
 const SECTIONS = [
   { id: 'finance', name: 'Finance', line: 'Capital, credit and the institutions that move money.', subs: [] },
-  { id: 'economics', name: 'Economics', line: 'How economies grow, stall and are governed.', subs: [{ id: 'political-economics', name: 'Political Economics' }, { id: 'geoeconomics', name: 'GeoEconomics' }] },
+  { id: 'economics', name: 'Economies', line: 'How economies grow, stall and are governed.', subs: [{ id: 'political-economics', name: 'Political Economics' }, { id: 'geoeconomics', name: 'GeoEconomics' }] },
   { id: 'business-investments', name: 'Business & Investments', line: 'The companies, the deals and the money behind them.', subs: [{ id: 'deals', name: 'Deals' }, { id: 'companies', name: 'Companies' }] },
   { id: 'industries', name: 'Industries', line: 'The sectors reshaping emerging economies, from retail to technology.', subs: [] },
   { id: 'case-studies', name: 'Case Studies', line: 'The definitive stories of companies and institutions that shaped their markets.', subs: [] },
@@ -13,7 +13,7 @@ let ISSUES = [
   { title: 'The Coca-Cola Machine: How the World’s Biggest Beverage Brand Stays Undefeated', short: 'The Coca-Cola Machine', slug: 'the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', sub: 'Tell me of a place on this planet where I cannot find Coke', dek: 'How bottlers, brands and distribution keep the world’s biggest beverage company undefeated.', kicker: 'Case Study', tags: ['case-studies', 'business-investments', 'companies'], date: 'Mar 6, 2025', min: '8 min', by: 'The Bourse Africa, Easter Fanning & Joseph Karobio', img: 'img/coke.jpg', alt: 'A bottle of Coca-Cola', href: BH + 'p/the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', ext: true },
   { title: 'How AI Is Transforming Africa', short: 'How AI Is Transforming Africa', slug: 'how-ai-is-transforming-africa', sub: 'AI in Africa means more than just ChatGPT', dek: 'From health and agriculture to payments and education: solutions built for local problems.', kicker: 'Industries', tags: ['industries'], date: 'Jan 26, 2025', min: '9 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/servers.jpg', alt: 'Server racks', href: BH + 'p/how-ai-is-transforming-africa', ext: true },
   { title: 'From Empty Aisles to Packed Shelves: Kenya’s Retail Revolution', short: 'From Empty Aisles to Packed Shelves', slug: 'from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', sub: 'The Retail Phoenix is Rising', dek: 'After Nakumatt and Tuskys fell, Naivas and Carrefour rose — and Quickmart, China Square and Panda Mart followed.', kicker: 'Industries', tags: ['industries'], date: 'Jan 11, 2025', min: '11 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/retail-aisle.jpg', alt: 'A supermarket aisle', href: BH + 'p/from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', ext: true },
-  { title: 'The Middle Class is Growing, But Is it Really?', short: 'The Middle Class is Growing, But Is it Really?', slug: 'the-middle-class-is-growing-but-is-it-really', sub: 'Does the growth we are seeing mean anything?', dek: 'Kenya’s middle class drives consumption and start-ups — but inflation and inequality dilute its gains.', kicker: 'Economics', tags: ['economics'], date: 'Jan 3, 2025', min: '8 min', by: 'Easter Fanning', u: '1741991110666-88115e724741', img: 'img/market.jpg', alt: 'Nairobi on a clear day', href: BH + 'p/the-middle-class-is-growing-but-is-it-really', ext: true },
+  { title: 'The Middle Class is Growing, But Is it Really?', short: 'The Middle Class is Growing, But Is it Really?', slug: 'the-middle-class-is-growing-but-is-it-really', sub: 'Does the growth we are seeing mean anything?', dek: 'Kenya’s middle class drives consumption and start-ups — but inflation and inequality dilute its gains.', kicker: 'Economies', tags: ['economics'], date: 'Jan 3, 2025', min: '8 min', by: 'Easter Fanning', u: '1741991110666-88115e724741', img: 'img/market.jpg', alt: 'Nairobi on a clear day', href: BH + 'p/the-middle-class-is-growing-but-is-it-really', ext: true },
   { title: 'Through the Turbulence', short: 'Through the Turbulence', slug: 'through-the-turbulence', sub: 'A Narrative of Hope for Kenya Airways', dek: 'From East African Airways in 1946 to privatisation, a debt-funded expansion, a planned delisting — and the first operating profit in a decade.', kicker: 'Case Study', tags: ['case-studies', 'finance'], date: 'Apr 12, 2024', min: '9 min', by: 'Easter Fanning', u: '1784672734342-a4b8d144c719', img: 'img/kq-wing.jpg', alt: 'An aircraft wing against a sunset sky', href: '#through-the-turbulence', ext: false }
 ];
 const BUNDLED = ISSUES.slice();
@@ -95,12 +95,13 @@ $('q2').addEventListener('input', () => runSearch($('q2').value));
 // ---- photos with data-u ----
 document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im.dataset.u); im.sizes = '100vw'; im.src = U(im.dataset.u, 1600); });
 
-// ---- city stage: cross-fades in step with the progress bars ----
+// ---- city stage: skylines cross-fade on a quiet timer; the gold word changes with each ----
 (function stage() {
   const st = $('stage'); if (!st) return;
+  const bars = $('cities'); if (bars) bars.remove();
+  st.removeAttribute('aria-roledescription');
   $('slides').innerHTML = CITIES.map((c, n) => `<figure class="slide${n ? '' : ' on'}"><img ${n ? 'data-' : ''}srcset="${SRCSET(c.id)}" sizes="100vw" ${n ? 'data-' : ''}src="${U(c.id, 1600)}" alt="${esc(c.alt)}"${n ? '' : ' fetchpriority="high"'}></figure>`).join('');
-  $('cities').innerHTML = CITIES.map((c, n) => `<button class="city${n ? '' : ' on'}" role="tab" aria-selected="${!n}" aria-label="Show ${esc(c.name)}"><i><b></b></i></button>`).join('');
-  const slides = [...st.querySelectorAll('.slide')], btns = [...st.querySelectorAll('.city')];
+  const slides = [...st.querySelectorAll('.slide')];
   const load = (n) => { const im = slides[n].querySelector('img'); if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
   const WORDS = ['market', 'industry', 'company', 'founder', 'investor'];
   const h1 = st.querySelector('h1');
@@ -108,22 +109,20 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
   h1.innerHTML = '<span aria-hidden="true"><span class="l1">Every <span class="rot"><span class="rw">market</span></span></span><br>has a story.</span>';
   const rot = h1.querySelector('.rot'), w = h1.querySelector('.rw');
   const swap = (n) => { const t = WORDS[n % WORDS.length]; if (w.textContent === t) return; rot.classList.add('out'); setTimeout(() => { w.textContent = t; rot.classList.remove('out'); }, 420); };
-  let cur = 0;
+  const DWELL = 7000;
+  let cur = 0, timer = 0;
+  const paused = () => document.hidden || (st.contains(document.activeElement) && document.activeElement.tagName === 'INPUT');
+  const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (paused()) return tick(); go(cur + 1); }, DWELL); };
   const go = (n) => {
     n = (n + CITIES.length) % CITIES.length;
     load(n).then(() => {
       swap(n);
       slides.forEach((s, k) => s.classList.toggle('on', k === n));
-      btns.forEach((b, k) => { b.classList.remove('on'); b.classList.toggle('done', k < n); b.setAttribute('aria-selected', k === n); });
-      void btns[n].offsetWidth; btns[n].classList.add('on');
-      cur = n; load((n + 1) % CITIES.length);
-      const bar = $('cities'); if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btns[n].offsetLeft - 22, behavior: 'smooth' });
+      cur = n; load((n + 1) % CITIES.length); tick();
     });
   };
-  btns.forEach((b, n) => { b.addEventListener('click', () => go(n)); b.querySelector('b').addEventListener('animationend', () => { if (n === cur) go(n + 1); }); });
   addEventListener('load', () => load(1));
-  const pause = () => st.classList.toggle('paused', document.hidden || (st.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'));
-  document.addEventListener('visibilitychange', pause); st.addEventListener('focusin', pause); st.addEventListener('focusout', () => setTimeout(pause));
+  tick();
 })();
 
 // ---- The BOB ----
@@ -216,7 +215,7 @@ route();
 
 
 // ---- Beehiiv: live posts and subscriptions (active when <meta name="bourse-api"> is set) ----
-const TAGMAP = { 'finance': 'finance', 'economics': 'economics', 'political economics': 'political-economics', 'geoeconomics': 'geoeconomics', 'geo economics': 'geoeconomics', 'business & investments': 'business-investments', 'business and investments': 'business-investments', 'deals': 'deals', 'companies': 'companies', 'case studies': 'case-studies', 'case study': 'case-studies', 'leaders': 'leaders', 'industries': 'industries', 'industry': 'industries' };
+const TAGMAP = { 'finance': 'finance', 'economics': 'economics', 'economies': 'economics', 'economy': 'economics', 'political economics': 'political-economics', 'geoeconomics': 'geoeconomics', 'geo economics': 'geoeconomics', 'business & investments': 'business-investments', 'business and investments': 'business-investments', 'deals': 'deals', 'companies': 'companies', 'case studies': 'case-studies', 'case study': 'case-studies', 'leaders': 'leaders', 'industries': 'industries', 'industry': 'industries' };
 const PARENT = { 'political-economics': 'economics', 'geoeconomics': 'economics', 'deals': 'business-investments', 'companies': 'business-investments' };
 const FALLBACK_IMG = ['img/market.jpg', 'img/retail-aisle.jpg', 'img/servers.jpg', 'img/johannesburg.jpg', 'img/lagos.jpg'];
 const fmtDate = (t) => new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).replace(/(\d+) (\w+) (\d+)/, '$2 $1, $3');
