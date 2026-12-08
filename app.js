@@ -9,14 +9,17 @@ const SECTIONS = [
   { id: 'case-studies', name: 'Case Studies', line: 'The definitive stories of companies and institutions that shaped their markets.', subs: [] },
   { id: 'leaders', name: 'Leaders', line: 'The people who run institutions, and how they decide.', subs: [] }
 ];
-let ISSUES = [
+const LOCAL = [
+  { title: 'Built to Plan: Rwanda at 31', short: 'Built to Plan', slug: 'built-to-plan', sub: 'What Rwanda’s execution can teach leaders, and where a well-run plan reaches its limits', dek: 'Rwanda has rebuilt itself faster and more steadily than almost any economy of our time. The goals that remain are ones no ministry can order into being.', kicker: 'Economies', tags: ['economics', 'political-economics'], date: 'Dec 9, 2026', min: '11 min', by: 'Easter Fanning', img: 'img/rw-card.svg', alt: 'Rwanda’s income per person from 1990, projected to 2050', href: '/rwanda.html', ext: false }
+];
+let ISSUES = LOCAL.concat([
   { title: 'The Coca-Cola Machine: How the World’s Biggest Beverage Brand Stays Undefeated', short: 'The Coca-Cola Machine', slug: 'the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', sub: 'Tell me of a place on this planet where I cannot find Coke', dek: 'How bottlers, brands and distribution keep the world’s biggest beverage company undefeated.', kicker: 'Case Study', tags: ['case-studies', 'business-investments', 'companies'], date: 'Mar 6, 2025', min: '8 min', by: 'The Bourse Africa, Easter Fanning & Joseph Karobio', img: 'img/coke.jpg', alt: 'A bottle of Coca-Cola', href: BH + 'p/the-coca-cola-machine-how-the-world-s-biggest-beverage-brand-stays-undefeated', ext: true },
   { title: 'How AI Is Transforming Africa', short: 'How AI Is Transforming Africa', slug: 'how-ai-is-transforming-africa', sub: 'AI in Africa means more than just ChatGPT', dek: 'From health and agriculture to payments and education: solutions built for local problems.', kicker: 'Industries', tags: ['industries'], date: 'Jan 26, 2025', min: '9 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/servers.jpg', alt: 'Server racks', href: BH + 'p/how-ai-is-transforming-africa', ext: true },
   { title: 'From Empty Aisles to Packed Shelves: Kenya’s Retail Revolution', short: 'From Empty Aisles to Packed Shelves', slug: 'from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', sub: 'The Retail Phoenix is Rising', dek: 'After Nakumatt and Tuskys fell, Naivas and Carrefour rose — and Quickmart, China Square and Panda Mart followed.', kicker: 'Industries', tags: ['industries'], date: 'Jan 11, 2025', min: '11 min', by: 'The Bourse Africa & Easter Fanning', img: 'img/retail-aisle.jpg', alt: 'A supermarket aisle', href: BH + 'p/from-empty-aisles-to-packed-shelves-kenya-s-retail-revolution', ext: true },
   { title: 'The Middle Class is Growing, But Is it Really?', short: 'The Middle Class is Growing, But Is it Really?', slug: 'the-middle-class-is-growing-but-is-it-really', sub: 'Does the growth we are seeing mean anything?', dek: 'Kenya’s middle class drives consumption and start-ups — but inflation and inequality dilute its gains.', kicker: 'Economies', tags: ['economics'], date: 'Jan 3, 2025', min: '8 min', by: 'Easter Fanning', u: '1741991110666-88115e724741', img: 'img/market.jpg', alt: 'Nairobi on a clear day', href: BH + 'p/the-middle-class-is-growing-but-is-it-really', ext: true },
   { title: 'Through the Turbulence', short: 'Through the Turbulence', slug: 'through-the-turbulence', sub: 'A Narrative of Hope for Kenya Airways', dek: 'From East African Airways in 1946 to privatisation, a debt-funded expansion, a planned delisting — and the first operating profit in a decade.', kicker: 'Case Study', tags: ['case-studies', 'finance'], date: 'Apr 12, 2024', min: '9 min', by: 'Easter Fanning', u: '1784672734342-a4b8d144c719', img: 'img/kq-wing.jpg', alt: 'An aircraft wing against a sunset sky', href: '#through-the-turbulence', ext: false }
-];
-const BUNDLED = ISSUES.slice();
+]);
+const BUNDLED = ISSUES.slice(LOCAL.length);
 // ---- Photography: very high-res, served by Unsplash's image CDN in modern formats ----
 const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${w > 2000 ? 72 : 80}`;
 const SRCSET = (id) => [1080, 1600, 2400, 3200].map((w) => U(id, w) + ' ' + w + 'w').join(', ');
@@ -58,7 +61,7 @@ drawPanel();
 $('latest').innerHTML = ISSUES.slice(0, 4).map((i) => `<a class="lcard" ${lnk(i)}><span class="ph"><img ${pic(i)} alt="${esc(i.alt)}" loading="lazy"><span class="tag">${esc(i.kicker)}</span></span><span class="m meta">${esc(i.date)}${i.min ? ' · ' + esc(i.min) + ' read' : ''}</span><h3 class="h">${esc(i.short)}</h3><p>${esc(i.dek)}</p></a>`).join('');
 const cs = ISSUES.filter((i) => i.tags.includes('case-studies')).slice(0, 3);
 $('cases').innerHTML = cs.map((i) => `<a ${lnk(i)} style="display:flex;flex-direction:column;gap:12px"><img ${pic(i, '(max-width:900px) 90vw, 30vw')} alt="${esc(i.alt)}" style="aspect-ratio:4/3" loading="lazy"><span class="cap" style="color:#BDB5AA;font-size:11px">${esc(i.date)} · ${esc(i.min)}</span><span class="h" style="font-size:28px;line-height:1.1">${esc(i.short)}</span><span style="font-style:italic;color:#D9D1C2">${esc(i.sub)}</span></a>`).join('') +
-  (cs.length < 3 ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:4/3;border-radius:12px;border:1px dashed #5E5852;display:flex;align-items:center;justify-content:center"><span class="cap" style="color:#8A837B">In preparation</span></div><span class="cap" style="color:#BDB5AA;font-size:11px">Announced March 2025</span><span class="h" style="font-size:28px;line-height:1.1">Rwanda — Phoenix</span><span style="font-style:italic;color:#D9D1C2">Announced in The Coca-Cola Machine issue.</span></div>` : '');
+  (false ? `<div style="display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:4/3;border-radius:12px;border:1px dashed #5E5852;display:flex;align-items:center;justify-content:center"><span class="cap" style="color:#8A837B">In preparation</span></div><span class="cap" style="color:#BDB5AA;font-size:11px">Announced March 2025</span><span class="h" style="font-size:28px;line-height:1.1">Rwanda — Phoenix</span><span style="font-style:italic;color:#D9D1C2">Announced in The Coca-Cola Machine issue.</span></div>` : '');
 const arts = (n) => n === 0 ? 'Coming soon' : n + (n === 1 ? ' article' : ' articles');
 $('explore').innerHTML = SECTIONS.map((x, n) => `<div class="tile2"><img src="${U(SECIMG[x.id], 900)}" srcset="${[600, 900, 1400].map((w) => U(SECIMG[x.id], w) + ' ' + w + 'w').join(', ')}" sizes="(max-width:900px) 92vw, 33vw" alt="" loading="lazy"><a class="cover" href="#${x.id}" aria-label="${esc(x.name)}"></a><div class="in"><div class="top"><span>0${n + 1}</span><span class="cnt">${arts(countFor(x.id))}</span></div><div><h3 class="h">${esc(x.name)}</h3><p>${esc(x.line)}</p>${x.subs.length ? `<div class="subs">${x.subs.map((y) => `<a href="#${y.id}">${esc(y.name)}</a>`).join('')}</div>` : ''}</div></div></div>`).join('');
 const groups = SECTIONS.filter((x) => countFor(x.id) > 0);
@@ -241,7 +244,7 @@ async function loadLive() {
     let list = j.posts.map(fromBeehiiv);
     const f = list.findIndex((i) => i.featured);
     if (f > 0) list = [list[f]].concat(list.filter((_, k) => k !== f));
-    ISSUES = list;
+    ISSUES = LOCAL.concat(list.filter((i) => !LOCAL.some((l) => l.slug === i.slug)));
     renderData();
     route();
   } catch (e) { /* keep the built-in issues */ }
