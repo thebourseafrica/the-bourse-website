@@ -80,28 +80,21 @@ svg .ax{stroke:var(--rule)}
 <p class="credit ph-credit">Kigali. Photo: Wikimedia Commons (Kigali2018), CC BY-SA.</p>
 </div>
 </div>
-<div class="in">
-<figure class="hfig" id="hfig">
-<p class="t">Ten times richer than in 1994, and still far below the 2035 goal</p>
-<p class="s">GDP per person, current US$, log scale. Actual to 2025; projections to 2050</p>
-<div class="plot" style="height:clamp(270px,36vw,400px);margin-top:12px"><svg id="hc" role="img" aria-label="Rwanda GDP per person from 1990 to 2025, with trend scenarios and the official Vision 2050 targets to 2050"></svg></div>
-<p class="src">Source: World Bank WDI (NY.GDP.PCAP.CD), 2025 data; Vision 2050; The Bourse scenarios at 3.0%, 5.0% and 7.2% a year.</p>
-</figure>
-<div class="kpis">
-<div><b>$0.75bn → $16.4bn</b><span>The economy, 1994 to 2025</span></div>
-<div><b>7.8%</b><span>Average real growth a year since 1996, with one down year (2020)</span></div>
-<div class="l"><b>13.6%</b><span>Annual growth in income per person needed to meet the 2035 goal</span></div>
-</div>
-</div>
 </header>
 
 <style>
-.brief{padding:clamp(36px,5vw,56px) 0 0}
-.brief h2{font:600 15px/1.3 "Geist",sans-serif;letter-spacing:0;color:var(--mute);margin:0 0 6px}
-.brief ol{list-style:none;margin:0;padding:0;counter-reset:b}
-.brief li{counter-increment:b;display:grid;grid-template-columns:30px minmax(0,1fr);padding:13px 0;border-top:1px solid var(--rule);font-size:16.5px;line-height:1.5}
-.brief li::before{content:counter(b);font:600 15px/1.55 "Geist",sans-serif;color:var(--acc)}
-.brief li b{font-weight:600}
+.summary{padding:clamp(40px,6vw,72px) 0 clamp(36px,5vw,60px);border-bottom:1px solid var(--rule)}
+.sum-k{font:600 13px/1 "Geist",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+.gov{font-size:clamp(23px,2.7vw,31px);line-height:1.3;font-weight:500;letter-spacing:-.012em;max-width:40ch;margin:0 0 34px;text-wrap:pretty}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.pil{border-top:2px solid var(--ink);padding-top:14px}
+.pil .n{display:block;font:600 13px/1 "Geist",sans-serif;color:var(--acc);margin-bottom:10px}
+.pil h3{font:600 17.5px/1.3 "Geist",sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.pil ul{list-style:none;margin:0;padding:0}
+.pil li{font-size:16px;line-height:1.5;padding:9px 0 9px 14px;border-top:1px solid var(--rule);position:relative}
+.pil li::before{content:"";position:absolute;left:0;top:19px;width:5px;height:5px;background:var(--acc)}
+@media(max-width:800px){.pillars{grid-template-columns:1fr}}
+.chartband{background:var(--night);color:#f1efea}
 .chap{padding:clamp(44px,6vw,80px) 0 0}
 .chap h2{font-size:clamp(30px,4vw,44px);line-height:1.06;margin:0 0 20px}
 .chap h2 .no{display:block;font:500 14px/1 "Geist",sans-serif;letter-spacing:0;color:var(--acc);margin-bottom:12px}
@@ -114,6 +107,8 @@ figure.ex{margin:34px auto 42px}
 .ex h3{font:600 clamp(19px,2.2vw,23px)/1.25 "Geist",sans-serif;letter-spacing:-.02em;margin:0 0 4px;max-width:46ch}
 .ex .sub{font:400 14px/1.45 "Geist",sans-serif;color:var(--mute);margin:0 0 16px}
 .ex .src{border-top:1px solid var(--rule);padding-top:8px;margin-top:14px}
+.scale{display:flex;flex-wrap:wrap;gap:6px 16px;font:400 13px/1.4 "Geist",sans-serif;color:var(--mute);margin:-6px 0 18px}
+.scale span{display:inline-flex;align-items:center;gap:6px}.scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;position:relative}
 .bar>i{display:block;height:100%;width:0;border-radius:5px;transition:width 1.3s cubic-bezier(.3,.6,.2,1)}
 .in .bar>i{width:var(--w)}
@@ -125,6 +120,7 @@ figure.ex{margin:34px auto 42px}
 .grp{font:600 13px/1 "Geist",sans-serif;color:var(--mute);margin:10px 0 -2px}
 .chip{font-family:"Geist",sans-serif;justify-self:end;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
 .chip.m{color:var(--acc)}.chip.p{color:var(--mute)}.chip.x{color:var(--tgt)}
+.pct{font:600 17px/1 "Geist",sans-serif;justify-self:end}
 .photo{margin:clamp(40px,6vw,72px) 0;background:var(--night)}
 .inl{margin:30px 0 34px}.inl img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.inl figcaption{font:400 13px/1.45 "Geist",sans-serif;color:var(--mute);margin-top:10px}.inl figcaption b{color:var(--ink);font-weight:600;margin-right:4px}
 figure.me{max-width:680px;margin:8px auto 36px;padding:0 max(5vw,18px)}
@@ -139,36 +135,58 @@ figure.me figcaption{font:400 13px/1.45 "Geist",sans-serif;color:var(--mute);mar
 .photo figcaption b{color:#fff;font-weight:600;margin-right:6px}
 </style>
 
-<main>
-<section class="brief"><div class="col">
-<h2>Key points</h2>
-<ol>
-<li><span><b>A recovery with few parallels.</b> The economy has grown from $0.75bn in 1994 to $16.4bn, averaging 7.8 per cent real growth a year since 1996 with a single down year. Few economies anywhere have been so fast and so steady for so long.</span></li>
-<li><span><b>The engine is institutional.</b> Published long-range plans, performance contracts for officials that are scored in public, and one investment agency modelled on Singapore's.</span></li>
-<li><span><b>It delivers what the state controls.</b> Health, power and services met or beat their targets. Every income, poverty and inequality target set since 2000 has been missed.</span></li>
-<li><span><b>The public balance sheet has paid.</b> Government debt is about 65 per cent of GDP, inflation reached 15.7 per cent in August and an IMF programme is in place.</span></li>
-<li><span><b>The trend meets 2029, not 2035.</b> On current growth the 2035 upper-middle-income goal arrives around 2051. Closing the gap depends on private capital, not public plans.</span></li>
-</ol>
+<section class="summary"><div class="wide">
+<p class="sum-k">The argument in brief</p>
+<p class="gov">Rwanda has built one of the most deliberate development states of our time, and three decades of fast, unusually steady growth show for it. The system delivers best where the state holds the levers. The goals that remain depend on private capital and on public finances that are now stretched: 2029 is within sight, 2035 is not.</p>
+<div class="pillars">
+<div class="pil"><span class="n">1 · The record</span><h3>A recovery that was fast and, more unusually, steady</h3><ul>
+<li>The economy has grown from $0.75bn in 1994 to $16.4bn, averaging 7.8 per cent real growth a year since 1996, with a single down year.</li>
+<li>Behind it sits a high level of deliberate effort: goals set decades ahead, broken into five-year strategies and annual targets, and tracked in public.</li>
+</ul></div>
+<div class="pil"><span class="n">2 · The pattern</span><h3>The system delivers best where the state holds the levers</h3><ul>
+<li>It appears to better deliver what the state controls, not so much where there are other dependencies. Health targets were met or beaten, and electricity access rose from 2 per cent to above 80 per cent, though short of plan.</li>
+<li>Most income, poverty and inequality targets set since 2000 have been missed.</li>
+</ul></div>
+<div class="pil"><span class="n">3 · The outlook</span><h3>Growth built on borrowing, and a horizon that blurs after 2029</h3><ul>
+<li>The government has borrowed heavily to build. Its debt is now about 65 per cent of GDP, prices were rising 15.7 per cent a year in August, and an IMF programme is in place to steady public finances.</li>
+<li>The trend gives a line of sight to the 2029 goals; the 2035 path appears hazy. On current growth, the 2035 income goal arrives around 2051.</li>
+</ul></div>
+</div>
 </div></section>
 
+<section class="hero chartband"><div class="in">
+<figure class="hfig" id="hfig">
+<p class="t">Ten times richer than in 1994, and still far below the 2035 goal</p>
+<p class="s">GDP per person, current US$, log scale. Actual to 2025; projections to 2050</p>
+<div class="plot" style="height:clamp(270px,36vw,400px);margin-top:12px"><svg id="hc" role="img" aria-label="Rwanda GDP per person from 1990 to 2025, with trend scenarios and the official Vision 2050 targets to 2050"></svg></div>
+<p class="src">Source: World Bank WDI (NY.GDP.PCAP.CD), 2025 data; Vision 2050; The Bourse scenarios at 3.0%, 5.0% and 7.2% a year.</p>
+</figure>
+<div class="kpis">
+<div><b>$0.75bn → $16.4bn</b><span>The economy, 1994 to 2025</span></div>
+<div><b>7.8%</b><span>Average real growth a year since 1996, with one down year (2020)</span></div>
+<div class="l"><b>13.6%</b><span>Annual growth in income per person needed to meet the 2035 goal</span></div>
+</div>
+</div></section>
+
+<main>
 <section class="chap" id="opening"><div class="col">
 <p class="lede">The Kigali Convention Centre is built to be looked at. Its dome, lit after dark in shifting colours, sits on a hill above the city like a promise made in public. On my second morning in Kigali I stood across the road from it and tried to reconcile two numbers. In 1994, the year of the genocide against the Tutsi, the World Bank valued Rwanda's entire economy at $0.75bn, about $111 a person. Last year it was worth $16.4bn.</p>
-<p>I was in Kigali for four days in early December, my first visit, to moderate two panels at the finale of Africa's Business Heroes, the Jack Ma Foundation's prize for African entrepreneurs, which the city has now hosted four years running. On one of those panels sat Omar Shoukry Sakr, founder of Nawah Scientific, an Egyptian "cloud lab" that runs scientific testing for clients in 30 countries, and himself a prize-winner at the competition's first edition in 2019.</p>
-<p>A year ago Nawah raised $23m, partly to build a 10,000 square-metre research centre in Rwanda. Sakr told the audience that the company is now setting up sooner than it had planned, for two reasons: the reception it received, and the support the government put on the table. What struck me was the order of the conversation. The Rwanda Development Board, as Sakr described it, began by asking what the business needed in order to grow, not by handing over a list of requirements.</p>
+<p>I was in Kigali for four days in early December, my first visit, to moderate two panels at the finale of Africa's Business Heroes, the Jack Ma Foundation's prize for African entrepreneurs, which the city has now hosted four years running. One of my panellists was the founder of Nawah Scientific, an Egyptian "cloud lab" that runs scientific testing for clients in 30 countries, and himself a prize-winner at the competition's first edition in 2019.</p>
+<p>A year ago Nawah raised $23m, partly to build a 10,000 square-metre research centre in Rwanda. The company, he told the audience, is now setting up sooner than it had planned, for two reasons: the reception it received, and the support the government put on the table. What struck me was the order of the conversation. The Rwanda Development Board, as he described it, began by asking what the business needed in order to grow, not by handing over a list of requirements.</p>
 </div>
 <figure class="me"><img class="ph" src="/img/rw-moderating.jpg" alt="Easter Fanning, microphone in hand, moderating a panel" loading="lazy"><figcaption>The author moderating at the Africa's Business Heroes finale, Kigali, December 2026. Photo: Africa's Business Heroes.</figcaption></figure>
 <div class="col">
-<p>That exchange is the Rwanda story in miniature: a state that has learnt to court capital. Few turnarounds are retold as often, or as admiringly, and I left with a narrower question than the story usually invites. Rwanda has written down, in unusual detail, what it intended to achieve. Did it deliver? And if the past decade's trend holds, where does it land?</p>
-<p>The short answer is that the state has delivered almost everything a state can deliver. Children survive, power reaches homes, permits clear. But on every income target Rwanda has set itself since 2000, the plan promised more than the economy produced. That gap, between a government that executes and an economy still catching up, is the most instructive thing about the country, for policymakers and boardrooms alike.</p>
+<p>It is a small exchange, but it captures something larger: a state that has learnt to court capital rather than merely regulate it. Rwanda's recovery is among the most retold of our time, usually as a story of will. I left with a narrower and, I think, more useful question. Rwanda has written down, in unusual detail, what it set out to achieve. How much of it has been delivered? And if the past decade's trend holds, where does it lead?</p>
+<p>The evidence points to a clear pattern. Where outcomes rest on public delivery, the record is strong. Where they rest on the decisions of firms, farmers and investors, the plans have consistently promised more than the economy produced. That gap is the most instructive feature of the Rwandan model, and the one most likely to define its next decade.</p>
 </div></section>
 
 <section class="chap" id="growth"><div class="col">
 <h2><span class="no">1</span>Thirty years without a lost decade</h2>
-<p>Ask a chief financial officer which business they would rather own: one that grows 30 per cent one year and shrinks 10 the next, or one that grows 9 per cent every year. The second is worth more. It is cheaper to finance, easier to staff and simpler to plan around. Volatility, not slowness, is what ends most growth stories.</p>
-<p>Rwanda's distinctive achievement is growth of the second kind. Real output has expanded by an average of 7.8 per cent a year since 1996, and by at least 7 per cent in 22 of those 30 years. In the past decade the only contraction came in the pandemic year. Frontier markets often grow fast; very few grow evenly. Strip out 2020, and none of Rwanda's East African peers grew faster over the past ten years. Ethiopia came closest.</p>
+<p>Frontier-market growth stories rarely end for want of speed. They end in volatility: a commodity bust, a disputed election, a currency crisis that erases several years of gains in one. Sustained, even growth is the rarer achievement and the more valuable one, because it is what allows investment horizons to lengthen.</p>
+<p>That is Rwanda's distinctive record. Real output has expanded by an average of 7.8 per cent a year since 1996, and by at least 7 per cent in 22 of those 30 years. In the past decade the only contraction came in the pandemic year. Excluding 2020, no East African peer grew faster over the past ten years; Ethiopia came closest.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 1</p>
+<p class="k">Figure 1</p>
 <h3>Strip out 2020, and no East African peer grew faster</h3>
 <p class="sub">Real GDP growth, 2016–2025. Each dot is one year; the bar is the ten-year average; the ring is the average excluding 2020</p>
 <div class="plot" style="height:400px"><svg id="g2" role="img" aria-label="Dot strip of annual growth for Rwanda and seven peers. Rwanda averages 6.8 percent, or 7.9 percent excluding 2020, the highest on that basis"></svg></div>
@@ -193,22 +211,22 @@ td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:t
 </style>
 
 <section class="chap" id="operating-system"><div class="col">
-<h2><span class="no">2</span>Strategy as a contract</h2>
-<p>Since 2000, real income per person has more than tripled. How? The answer is less mysterious than the mythology suggests. Rwanda runs strategy the way a disciplined company does: write the plan down, attach numbers, name the owners and publish the results.</p>
-<p>Vision 2020, adopted in 2000, set out to turn a subsistence economy into a middle-income services economy within a generation, executed through the PRSP (2002–05), EDPRS 1 (2008–12) and EDPRS 2 (2013–18). Tellingly, its income target was raised, not lowered, at the 2012 review, from $900 to $1,240. Vision 2050 aims for upper-middle income by 2035 and high income by 2050, through NST1 (2017–24) and the current NST2 (2024–29). Many governments publish plans like these. What sets Rwanda's apart is the machinery that enforces them.</p>
+<h2><span class="no">2</span>Planning as a discipline</h2>
+<p>Since 2000, real income per person has more than tripled. The explanation lies less in any single reform than in the intensity of effort applied to setting goals and pursuing them. Most governments publish long-range visions. Few attach as many numbers to them, assign them as clearly, or revisit them as often.</p>
+<p>Vision 2020, adopted in 2000, aimed to turn a subsistence economy into a middle-income, services-led one within a generation. It was delivered through successive medium-term strategies: the PRSP (2002–05), EDPRS 1 (2008–12) and EDPRS 2 (2013–18). Tellingly, when the plan was reviewed in 2012 its income target was raised rather than lowered, from $900 to $1,240. Vision 2050 now aims for upper-middle-income status by 2035 and high income by 2050, through NST1 (2017–24) and the current NST2 (2024–29). Three mechanisms turn these documents into commitments.</p>
 <div class="trio">
 <div><b>Performance contracts</b><p>Since 2006 every district mayor and ministry has signed annual targets, known as Imihigo. The national statistics office scores them and publishes the rankings.</p></div>
 <div><b>One door for capital</b><p>The Rwanda Development Board, created in 2008 on the model of Singapore's Economic Development Board, handles investment, registration and tourism.</p></div>
-<div><b>Accountability in the open</b><p>The annual Umushyikirano national dialogue and the Umwiherero leadership retreat review delivery in front of the country.</p></div>
+<div><b>Review in the open</b><p>The annual Umushyikirano national dialogue and the Umwiherero leadership retreat review delivery in front of the country.</p></div>
 </div>
-<p>The bench is unusually technocratic. Justin Nsengiyumva, prime minister since 2025, is an economist and former deputy governor of the central bank; Yusuf Murangwa, the finance minister, used to run the statistics office that scores the Imihigo. Both work within a political settlement that has held one agenda for a quarter of a century.</p>
-<p>Demanding systems usually break down; this one has not. People tolerate exacting standards when they believe in a shared purpose, and Rwanda has built that purpose deliberately. Ndi Umunyarwanda ("I am Rwandan") puts a common identity above ethnicity. Kwibuka, the annual commemoration of the genocide, anchors it in memory. Umuganda, a morning of community work each month, puts ministers and citizens on the same drainage ditch.</p>
+<p>The senior bench is notably technocratic. The current prime minister is an economist and a former deputy governor of the central bank; the finance minister previously ran the statistics office that scores the Imihigo. Policy has followed a single agenda for a quarter of a century, and the regulatory environment reflects it: the World Bank's Business Ready assessment gives Rwanda Africa's highest score for its regulatory framework.</p>
+<p>Exacting systems tend to erode. This one has not, in large part because it rests on a sense of shared purpose that has been built deliberately. Ndi Umunyarwanda ("I am Rwandan") places a common identity above ethnicity. Kwibuka, the annual commemoration of the genocide, anchors it in memory. Umuganda, a morning of community work each month, puts ministers and citizens on the same drainage ditch.</p>
 <figure class="inl"><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Umuganda.jpg?width=1600" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Umuganda.jpg?width=1000 1000w, https://commons.wikimedia.org/wiki/Special:FilePath/Umuganda.jpg?width=1600 1600w, https://commons.wikimedia.org/wiki/Special:FilePath/Umuganda.jpg?width=2400 2400w" sizes="(max-width:720px) 92vw, 680px" alt="Residents doing community work together during Umuganda" loading="lazy"><figcaption><b>Umuganda.</b>The monthly morning of community work, held on the last Saturday of each month. Photo: Masako Kato, Wikimedia Commons, CC BY-SA 4.0.</figcaption></figure>
-<blockquote>Purpose is what makes the discipline bearable. Rwanda has turned collective memory into a performance compact between citizen and state.</blockquote>
-<p>Students of Asia's developmental states will recognise the pattern, and the trade-off. Human-rights groups argue that the same framework narrows the space for dissent and independent media; the government regards cohesion as the precondition for everything else. Investors need not settle that argument to see its economic consequence: policy in Rwanda is unusually predictable.</p>
+<blockquote>Purpose is what makes the discipline bearable. Rwanda has turned collective memory into a compact between citizen and state.</blockquote>
+<p>The borrowing from Asia's developmental states is explicit, from master planners to the design of the investment agency. The more instructive part of the comparison is where it stops.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 2</p>
+<p class="k">Figure 2</p>
 <h3>The borrowed playbook, and where the analogy breaks</h3>
 <p class="sub">Institutions and ideas Rwanda shares with the Asian developmental states</p>
 <div><table class="pb stack">
@@ -227,79 +245,101 @@ td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:t
 </section>
 
 <style>
-.claims{display:grid;margin:8px 0 0;font-family:"Geist",sans-serif}
-.claim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--rule)}
-.claim:last-child{border-bottom:1px solid var(--rule)}
-.claim q{font:italic 400 20px/1.35 "Newsreader",serif;quotes:"\201C" "\201D"}
-.claim .v{font-size:13px;font-weight:600;color:var(--tgt);display:block;margin-bottom:4px}
-.claim p{font-size:15px;line-height:1.5;margin:0}
-.claims-h{font:600 15px/1.3 "Geist",sans-serif;color:var(--mute);margin:36px 0 4px}
-@media(max-width:700px){.claim{grid-template-columns:1fr}}
+table.hk td:nth-child(n+2),table.hk th:nth-child(n+2){white-space:nowrap}
+table.hk td:first-child{font-weight:600}
+table.hk td.g{color:var(--tgt);font-weight:600;white-space:normal}
+.hk-h{font:600 15px/1.3 "Geist",sans-serif;color:var(--ink);margin:36px 0 2px}
+.hk-s{font:400 13.5px/1.4 "Geist",sans-serif;color:var(--mute);margin:0 0 12px}
+@media(max-width:600px){table.hk td:nth-child(n+2){white-space:normal}}
 </style>
 
 <section class="chap" id="scorecard"><div class="col">
-<h2><span class="no">3</span>What the state can command</h2>
-<p>Anyone who has run a turnaround knows the sequence. The levers you control directly move first; those that depend on other people's decisions move last, if at all. Rwanda's audit follows that pattern almost exactly.</p>
-<p>Where the state could act on its own, it hit or beat its marks: life expectancy passed its goal, and under-five mortality fell from 193 per 1,000 births in 1993 to 38. Where results depended on farmers, firms and investors making choices the state could encourage but not command, the plan fell short. Growth over 2012–20 averaged about 6 per cent, against the 11.5 per cent the revised plan assumed, and middle-income status, the headline promise of 2000, has still not arrived.</p>
+<h2><span class="no">3</span>What the state can command, and what it cannot</h2>
+<p>Rwanda's own scorecard is the best evidence of what the system can and cannot do, and it divides along a clear line. Where outcomes depended mainly on public delivery (clinics, vaccination, registration, grid extension), targets were met or approached. Where they depended on millions of private decisions by farmers, firms and investors, the plans consistently ran ahead of the economy.</p>
+<p>Life expectancy passed its 2020 goal, and under-five mortality fell from 193 per 1,000 births in 1993 to 38. Electricity access rose from 2 per cent to 45 per cent over Vision 2020, a rapid expansion that still fell well short of the 75 per cent target. Income was another matter. Growth over 2012–20 averaged about 6 per cent, against the 11.5 per cent the revised plan assumed, and middle-income status, the headline promise of 2000, has yet to arrive.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 3</p>
-<h3>Health beat its targets; income, poverty and inequality missed theirs</h3>
-<p class="sub">Share of the distance from the starting point to each target covered by the end of the plan</p>
+<p class="k">Figure 3</p>
+<h3>Health targets were met; income, poverty and inequality targets were not</h3>
+<p class="sub">Share of the distance from the starting point to each target covered by the end of the plan, %</p>
+<p class="scale"><span><i style="background:#B23A2E"></i>10% or less</span><span><i style="background:#D08A1E"></i>about half</span><span><i style="background:#2F7D4E"></i>90% or more</span></p>
 <div class="rows" id="g4"></div>
-<p class="src">Sources: Vision 2020 revised targets (MINECOFIN, 2012); World Bank WDI (2020); NISR EICV5 (2016/17); Office of the Prime Minister (June 2024). "Partly met" means 85% or more of the distance covered.</p>
+<p class="src">Sources: Vision 2020 revised targets (MINECOFIN, 2012); World Bank WDI (2020); NISR EICV5 (2016/17); Office of the Prime Minister (June 2024).</p>
 </figure>
 <div class="col">
-<p>Overshooting on income is common in long-range plans. What is unusual is how legible Rwanda's misses are: specific, published targets can be audited, a discipline most governments avoid.</p>
-<p class="claims-h">Three claims, checked</p>
-<div class="claims">
-<div class="claim"><q>Rwanda is now a middle-income country.</q><div><span class="v">Not yet</span><p>National income per person was $1,150 in 2025, 2% below the World Bank's $1,175 low-income ceiling. Reclassification is likely within one or two annual updates, about seven years after Vision 2020 intended.</p></div></div>
-<div class="claim"><q>Rwanda is the Singapore of Africa.</q><div><span class="v">True of the state, not of income</span><p>In its 31st year of reform China's income per person was nearly five times Rwanda's today. Singapore began, in 1965, at almost four times Rwanda's current level.</p></div></div>
-<div class="claim"><q>Rwanda ranks second in Africa for ease of doing business.</q><div><span class="v">Out of date, and too modest</span><p>The World Bank discontinued Doing Business in 2021. Its successor, Business Ready, now ranks Rwanda first in Africa, so the claim undersells the country.</p></div></div>
-</div>
+<p>Ambitious income targets are common in long-range plans. What is uncommon is publishing them precisely enough to be audited. That precision makes the shortfalls visible, and the three headline commitments are worth examining as they stand today.</p>
+<p class="hk-h">The three headline targets, today</p>
+<p class="hk-s">Where each stands against its own deadline</p>
+<div class="scroll"><table class="hk">
+<thead><tr><th>Target</th><th>Deadline</th><th>Latest</th><th>Gap</th></tr></thead>
+<tbody>
+<tr><td>Middle-income status (Vision 2020)</td><td>2020</td><td>$1,150 GNI per person, 2025</td><td class="g">2% below the $1,175 threshold; reclassification likely within one or two annual updates</td></tr>
+<tr><td>Poverty below 20% (Vision 2020)</td><td>2020</td><td>27.4%, 2024</td><td class="g">7.4 points above target, four years after the deadline</td></tr>
+<tr><td>Universal electricity access (NST1)</td><td>2024</td><td>82.9%, FY2024/25</td><td class="g">17 points short; carried into NST2</td></tr>
+</tbody></table></div>
+<p class="src">Sources: World Bank income classifications (Atlas method); NISR EICV7; Office of the Prime Minister.</p>
 </div></section>
 
 <style>
-.numbers{background:var(--night);color:#f1efea;margin-top:clamp(44px,6vw,80px);padding:clamp(36px,5vw,60px) 0}
-.numbers .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-family:"Geist",sans-serif}
-.numbers b{display:block;font-weight:500;font-size:clamp(44px,6vw,76px);line-height:.95;letter-spacing:-.045em;color:#fff}
-.numbers .g div:first-child b{color:var(--lime)}
-.numbers span{display:block;font-size:14.5px;line-height:1.4;color:#a9a69f;margin-top:12px;max-width:26ch}
-@media(max-width:700px){.numbers .g{grid-template-columns:1fr}}
-.numbers+.photo{margin-top:0}
+.assets{background:var(--night);color:#f1efea;margin-top:clamp(36px,5vw,56px);padding:clamp(36px,5vw,56px) 0}
+.assets .hd{font:600 13px/1 "Geist",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #2b2b2e;border-left:1px solid #2b2b2e}
+.card{grid-column:span 2;border-right:1px solid #2b2b2e;border-bottom:1px solid #2b2b2e}.card:nth-child(n+4){grid-column:span 3}
+@media(max-width:860px){.cards{grid-template-columns:1fr}.card,.card:nth-child(n+4){grid-column:auto}}
+.card{background:var(--night);padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;font-family:"Geist",sans-serif}
+.card h4{font:600 17px/1.25 "Geist",sans-serif;color:#fff;margin:0}
+.card .l{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#8f8c86;margin:4px 0 -4px}
+.card p{font-size:14.5px;line-height:1.5;color:#cfccc5;margin:0}
+.card b.v{display:block;font-weight:500;font-size:clamp(28px,3vw,36px);line-height:1;letter-spacing:-.03em;color:var(--lime);margin-top:auto;padding-top:8px}
+.card .vs{font-size:13.5px;line-height:1.4;color:#a9a69f}
+.card.p b.v{color:#D9D1C2}
+.assets+.photo{margin-top:0}
+.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:18px;font-family:"Geist",sans-serif}
+.xp div{border-top:1px solid var(--rule);padding:12px 0 14px}
+.xp b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.xp p{font-size:14px;line-height:1.5;color:var(--mute);margin:0 0 4px}
+.xp p i{font-style:normal;font-weight:600;color:var(--ink)}
+@media(max-width:700px){.xp{grid-template-columns:1fr}}
 </style>
 
 <section class="chap" id="selling-attention"><div class="col">
-<h2><span class="no">4</span>Selling what geography cannot take away</h2>
-<p>Consider the hand Rwanda was dealt: landlocked, the nearest seaport more than 1,400km away by road, its land small, steep and densely farmed. Manufacturing built on cheap freight starts at a disadvantage when every container must cross two borders. So Rwanda chose a different game. A conference delegate, a gorilla trekker and a television audience need no port; what they need (safety, order, easy visas, a city that works) a disciplined state can manufacture. Tourism is now the largest source of foreign exchange, earning $685m in 2025. The strategy rests on three moves.</p>
+<h2><span class="no">4</span>Turning a hard hand into an advantage</h2>
+<p>Rwanda's endowments are modest by any measure. It is landlocked, with the nearest seaport more than 1,400km away by road; its land is small, steep and densely farmed; its mineral base is narrow. Export manufacturing that depends on cheap freight starts at a structural disadvantage. Rather than compete where geography binds, Rwanda has identified the assets it does possess, some natural and some built, and set out to earn from each deliberately. Tourism is now the largest source of foreign exchange.</p>
 </div>
-<div class="numbers"><div class="wide"><div class="g">
-<div><b>$1,500</b><span>A one-hour gorilla permit, doubled overnight in 2017</span></div>
-<div><b>£20m</b><span>A year, reportedly, for the front of Aston Villa's shirt from 2026</span></div>
-<div><b>330m</b><span>Viewers of the 2025 UCI Road World Championships, the first held in Africa</span></div>
-</div></div></div>
-<figure class="photo"><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_gorilla_(Gorilla_beringei_beringei)_female_3.jpg?width=2400" alt="A female mountain gorilla in Volcanoes National Park, Rwanda" loading="lazy"><figcaption><b>The $1,500 hour.</b>A mountain gorilla in Volcanoes National Park. Photo: Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0.</figcaption></figure>
+<div class="assets"><div class="wide">
+<p class="hd">Five assets, and what they earn</p>
+<div class="cards">
+<div class="card"><h4>Conservation tourism</h4><span class="l">The asset</span><p>One of only three countries with mountain gorillas. Rwanda manages them as a scarce, high-value, low-volume product, and returns a share of park revenue to neighbouring communities.</p><b class="v">$248m</b><span class="vs">Gorilla tourism revenue in 2025, more than a third of all tourism receipts</span></div>
+<div class="card"><h4>Meetings and conferences</h4><span class="l">The asset</span><p>Security, order, easy entry and a compact capital, packaged with purpose-built venues: the Convention Centre, BK Arena and the rebuilt 45,000-seat Amahoro stadium.</p><b class="v">$94.7m</b><span class="vs">Conference revenue in 2025, up 11.8%; Kigali second in Africa for association meetings, five years running</span></div>
+<div class="card"><h4>Sport and the national brand</h4><span class="l">The asset</span><p>With few natural attractions beyond its parks, Rwanda creates reasons to visit: Visit Rwanda partnerships with global clubs, and a calendar of hosted events from basketball and cycling to Formula One.</p><b class="v">$400m → $685m</b><span class="vs">Tourism receipts, 2018 to 2025; 1.49m visitors in 2025, up 9%</span></div>
+<div class="card p"><h4>An aviation hub</h4><span class="l">The asset</span><p>A central position between East and Central Africa. The $2bn Bugesera airport, 60% owned by Qatar Airways, is designed to turn that position into a regional gateway.</p><b class="v">8m → 14m</b><span class="vs">Passenger capacity at opening (2028) and at full build-out (2032). Potential, not yet realised</span></div>
+<div class="card"><h4>Energy from a hazard</h4><span class="l">The asset</span><p>Methane dissolved in Lake Kivu, long a natural danger, now fuels power plants alongside new hydro and solar capacity; a further 100 MW from the lake is planned.</p><b class="v">21%</b><span class="vs">Share of national electricity from Kivu methane in 2025; generating capacity up from 238 MW (2020/21) to 405 MW</span></div>
+</div>
+</div></div>
+<figure class="photo"><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_gorilla_(Gorilla_beringei_beringei)_female_3.jpg?width=2400" alt="A female mountain gorilla in Volcanoes National Park, Rwanda" loading="lazy"><figcaption><b>The scarcest asset.</b>A mountain gorilla in Volcanoes National Park. Photo: Charles J. Sharp, Wikimedia Commons, CC BY-SA 4.0.</figcaption></figure>
 <div class="col" style="padding-top:8px">
-<p><b>The first move was pricing.</b> In 2017 the Rwanda Development Board doubled the price of a gorilla permit overnight, from $750 to $1,500, and doubled the share of park revenue returned to neighbouring communities to 10 per cent. Few managers would dare double a price in one step. The bet was that scarcity, priced properly, would raise revenue, protect the habitat and turn villagers into stakeholders. Gorilla tourism earned $248m in 2025, more than a third of all tourism receipts.</p>
-<p><b>The second was attention.</b> Visit Rwanda, launched in 2018 on the sleeves of Arsenal's shirts, is arguably the most ambitious destination-marketing programme any African government has run. When the Arsenal deal ended in June, the brand moved to the front of Aston Villa's shirts, in what the club called the most important sponsorship in its history. Hosting has followed: cycling's road world championships in 2025 and, under a ten-year agreement announced in October, a Formula One African Grand Prix at a new circuit in Bugesera from the early 2030s, the continent's first since 1993.</p>
+<p>The aviation bet faces the stiffest competition. Ethiopia broke ground in January on a $12.5bn airport at Bishoftu, designed for 60m passengers a year by 2030 and 110m at full build-out. Kenya's main airport is operating beyond its intended capacity while its upgrade is delayed. Bugesera will not win on scale. Its case rests on becoming the most efficient gateway to Central Africa, and on carrying the tourism, conference and sporting traffic the country has worked to create.</p>
+<p>That traffic is the product of a decade-long effort to buy global attention and convert it into arrivals.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 4</p>
-<h3>Eight years of renting the world's attention, with a grand prix to come</h3>
-<p class="sub">Visit Rwanda sponsorships (bars) and hosted world events (markers). Hollow markers are planned</p>
-<div class="plot" style="height:380px"><svg id="g5" role="img" aria-label="Timeline of Visit Rwanda sponsorships from Arsenal in 2018 to Aston Villa in 2026, hosted events, the Bugesera airport in 2028 and the F1 African Grand Prix in the early 2030s"></svg></div>
-<p class="src">Sources: RDB; Rwanda Convention Bureau; club announcements; The New Times; Formula 1 (13 October 2026). Sponsorship values are as reported by media.</p>
-</figure>
-<div class="col">
-<p><b>The third was the room itself.</b> In 2014 Kigali's meeting capacity was a handful of hotel ballrooms. Today the Convention Centre, BK Arena and a rebuilt 45,000-seat stadium anchor a meetings industry that earned $94.7m in 2025, up 12 per cent on the year, and Kigali has ranked second in Africa for association meetings, behind Cape Town, five years running. Business travellers are the prize: they spend more than holidaymakers, and some return as investors.</p>
+<p class="k">Figure 4</p>
+<h3>Eight years of buying attention, with the largest bets still to come</h3>
+<p class="sub">Visit Rwanda club partnerships, and events and infrastructure hosted in Rwanda. Solid: delivered or under way. Hollow: planned</p>
+<div class="plot" style="height:400px"><svg id="g5" role="img" aria-label="Timeline of Visit Rwanda partnerships from Arsenal in 2018 to Aston Villa in 2026, the Basketball Africa League from 2021, the 2025 cycling world championships, Bugesera airport in 2028 and Formula One in the early 2030s"></svg></div>
+<div class="xp">
+<div><b>Club partnerships, 2018 onward</b><p><i>Context.</i> Began on Arsenal's sleeve; now spans PSG, Bayern, Atlético, two Los Angeles teams and, from 2026, the front of Aston Villa's shirt, reportedly about £20m a year.</p><p><i>Insight.</i> Repeated exposure in the wealthiest outbound travel markets. Receipts rose from about $400m to $685m over the period; the link is plausible rather than proven.</p></div>
+<div><b>Basketball Africa League, 2021 onward</b><p><i>Context.</i> Kigali has hosted the league at BK Arena since its first season, with Visit Rwanda as a founding partner.</p><p><i>Insight.</i> Puts conference-era venues to work between conferences. A study for the league puts its contribution to African GDP at $250m over its first four seasons.</p></div>
+<div><b>Cycling world championships, 2025</b><p><i>Context.</i> The first held in Africa, finishing at the Convention Centre.</p><p><i>Insight.</i> 330m viewers, and proof that Kigali can stage a week-long global event: the credential that made the next bid possible.</p></div>
+<div><b>Formula One, early 2030s</b><p><i>Context.</i> A ten-year agreement, announced in October, for a new circuit in Bugesera beside the new airport.</p><p><i>Insight.</i> The largest bet yet. It ties brand, venue and airport into one proposition, and its return depends on the airport opening on time.</p></div>
 </div>
+<p class="src">Sources: RDB annual reports (2024, 2025); Rwanda Convention Bureau; club announcements; NBA Africa and Africa Practice; UCI; Formula 1 (13 October 2026). Sponsorship values as reported by media.</p>
+</figure>
 <div class="trip" id="trip">
 <figure><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg?width=1600" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg?width=1000 1000w, https://commons.wikimedia.org/wiki/Special:FilePath/An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg?width=1600 1600w, https://commons.wikimedia.org/wiki/Special:FilePath/An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg?width=2400 2400w" sizes="(max-width:700px) 95vw, 50vw" alt="Aerial view of the domed Kigali Convention Centre, with Rwanda's Parliament behind" loading="lazy"><figcaption><b>Kigali Convention Centre.</b>Opened 2016; 2,600-seat domed auditorium, with Parliament behind. Photo: Emmanuel Kwizera, Wikimedia Commons.</figcaption></figure>
 <figure><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/BK_ARENA_(cropped).jpg?width=1600" alt="BK Arena in Kigali" loading="lazy"><figcaption><b>BK Arena.</b>Opened 2019; East Africa's largest indoor arena. Photo: Wikimedia Commons.</figcaption></figure>
-
 </div>
 <div class="col" style="padding-top:8px">
-<p>The economics are a wager on compounding visibility. The Arsenal deal alone was reportedly worth about £80m over eight years, and Paris Saint-Germain's €56m–€70m; over the same period tourism receipts rose from about $400m to $685m. The 2029 target of $1.1bn needs 12.6 per cent a year, roughly double the recent pace. And visibility cuts both ways. Kinshasa has called the sponsorships "blood stained", citing Rwanda's support for the M23 rebels in eastern Congo: a reminder that a nation's brand is only as strong as the politics behind it.</p>
+<p>The returns are real but uneven. Tourism receipts reached a record $685m in 2025, yet the NST2 target of $1.1bn by 2029 requires growth of 12.6 per cent a year, roughly double the recent pace. Conference revenue, at $94.7m, is only now back to its 2023 level. The strategy has built a brand. Converting that brand into volume is the work of the next five years, and it depends heavily on the new airport.</p>
 </div></section>
 
 <style>
@@ -315,13 +355,13 @@ td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:t
 </style>
 
 <section class="chap" id="bill"><div class="col">
-<h2><span class="no">5</span>Who pays</h2>
-<p>Every strategy has a funding model, and Rwanda's has been the public balance sheet. Public investment rose from 5 per cent of GDP in 2007 to almost 14 per cent in 2022, while private investment crept from 12.7 to 15.8 per cent. The country saves only about 23 per cent of GDP; the difference has been borrowed. Debt relief in 2006 cut government debt to roughly 19 per cent of GDP. It is now about 65 per cent, and 73.6 per cent on the IMF's broader measure, which includes guarantees and state-owned companies. The Bugesera airport, a public-private partnership, is on its own worth about 17 per cent of GDP.</p>
-<p>The bill is arriving. In June the IMF approved a $250m programme centred on fiscal consolidation, and by August inflation had reached 15.7 per cent, more than three times the central bank's target. Growth remains strong, at 9.7 per cent in the first half of the year. But growth financed by public debt is a different proposition from growth financed by private profit. Farming still employs two in five workers while producing a fifth of output; exports remain concentrated in coffee, tea and minerals; and poverty, though down from 39.8 per cent in 2017 to 27.4 per cent in 2024, still touches about four million people.</p>
+<h2><span class="no">5</span>Paying for it</h2>
+<p>Much of this has been financed by the state, and much of that with borrowed money. Public investment rose from 5 per cent of GDP in 2007 to almost 14 per cent in 2022, while private investment edged up from 12.7 to 15.8 per cent. Rwanda saves only about 23 per cent of its income, so the difference has been borrowed. Debt relief in 2006 brought government debt down to about 19 per cent of GDP. It is now about 65 per cent, or 73.6 per cent on the IMF's broader measure, which also counts guarantees and state-owned companies. The Bugesera airport alone will cost about an eighth of a year's GDP.</p>
+<p>The strain is now visible. In June the IMF approved a $250m programme to help bring public finances back into balance, and in August prices were rising 15.7 per cent a year, more than three times the central bank's target. Growth remains strong, at 9.7 per cent in the first half of the year, but growth led by public spending is less durable than growth led by private investment. Farming still employs two in five workers while producing a fifth of output; exports remain concentrated in coffee, tea and minerals; and poverty, though down from 39.8 per cent in 2017 to 27.4 per cent in 2024, still affects about four million people.</p>
 </div>
 <figure class="photo"><img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sorwathe_Tea_Plantation,_Rwanda.jpg?width=2400" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Sorwathe_Tea_Plantation,_Rwanda.jpg?width=1200 1200w, https://commons.wikimedia.org/wiki/Special:FilePath/Sorwathe_Tea_Plantation,_Rwanda.jpg?width=2400 2400w, https://commons.wikimedia.org/wiki/Special:FilePath/Sorwathe_Tea_Plantation,_Rwanda.jpg?width=3600 3600w" sizes="100vw" alt="Tea terraces on Rwanda's hills at the Sorwathe estate" loading="lazy"><figcaption><b>Two in five workers, a fifth of output.</b>Tea terraces at the Sorwathe estate. Photo: Jeremy Weate, Wikimedia Commons, CC BY 2.0.</figcaption></figure>
 <figure class="ex wide">
-<p class="k">Exhibit 5</p>
+<p class="k">Figure 5</p>
 <h3>The state has carried the load, and borrowed to do it</h3>
 <div class="two" style="margin-top:14px">
 <div><h4>Two in five workers farm; farming yields a fifth of output</h4><p class="s4">Share of employment and of GDP, 2024 (%)</p><div class="mir" id="g6a"></div></div>
@@ -330,17 +370,16 @@ td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:t
 <p class="src">Sources: NISR Labour Force Survey 2024 (excludes subsistence-only farmers); World Bank WDI; IMF World Economic Outlook; IMF ECF request (June 2026).</p>
 </figure>
 <div class="col">
-<p>Then there is the neighbourhood. In early 2025, after UN experts reported Rwandan troops fighting alongside M23 rebels in eastern Congo, Britain paused bilateral aid, Germany halted new commitments and the United States sanctioned a government minister. Kigali called the measures punitive and says it will not be pressured on national security. For an economy that still relies on concessional finance, this is the risk no scorecard captures, and the one most likely to change its cost of capital.</p>
 <blockquote>Rwanda has proved it can run a state. It has yet to prove that private firms can carry the growth.</blockquote>
 </div></section>
 
 <section class="chap" id="benchmarks"><div class="col">
 <h2><span class="no">6</span>The Singapore question</h2>
 <p>Rwanda is often called the Singapore of Africa, and the comparison is not idle. Kigali has borrowed Singapore's planners (Surbana Jurong drew its master plans), its model of an investment agency and its ambitions as a hub. But institutions travel more easily than starting conditions. Singapore in 1965 sat on one of the world's busiest shipping lanes, with an income per person nearly four times Rwanda's today. China in 1978 had a domestic market of almost a billion people. Both went on to save more than 40 per cent of GDP; Rwanda saves about 23.</p>
-<p>Aligning each economy at its own year zero makes the difference in pace plain. Over their first 30 years, China's income per person grew about 8.8 per cent a year and Singapore's about 6.8 per cent. Rwanda's, measured from 1995, has grown about 4.4 per cent: creditable by African standards, but a different trajectory from the one it studies. In year 31 of its reforms, China was nearly five times richer per person than Rwanda is today.</p>
+<p>Aligning each economy at its own year zero makes the difference in pace plain. Over their first 30 years, China's income per person grew about 8.8 per cent a year and Singapore's about 6.8 per cent. Rwanda's, measured from 1995, has grown about 4.4 per cent: strong by regional standards, but a different trajectory from the ones it studies. In year 31 of its reforms, China was nearly five times richer per person than Rwanda is today.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 6</p>
+<p class="k">Figure 6</p>
 <h3>Each began from its own year zero; Rwanda's curve is the flattest</h3>
 <p class="sub">Real GDP per person, constant 2015 US$, log scale, by years since each starting point. Dotted: Rwanda at its 2016–25 real pace</p>
 <div class="plot" style="height:400px"><svg id="g7" role="img" aria-label="Indexed growth paths of Singapore from 1965, China from 1978 and Rwanda from 1994"></svg></div>
@@ -362,11 +401,11 @@ table.sc tr.tg td{color:var(--tgt)}
 
 <section class="chap" id="checkpoint"><div class="col">
 <h2><span class="no">7</span>The arithmetic of 2035</h2>
-<p>NST2 runs to June 2029, and its first half reads well: jobs and exports are ahead of schedule, though re-exports and minerals flatter the export number, while tourism and meetings lag. The government's own mid-term review, published in November, rates 53 per cent of 91 indicators on track and 41 per cent as needing faster progress, a candour few governments would put in print.</p>
+<p>NST2 runs to June 2029, and its first half reads well: jobs and exports are ahead of schedule, though re-exports and minerals flatter the export figure, while tourism and conferences lag. The government's own mid-term review, published in November, rates 53 per cent of 91 indicators on track and 41 per cent as needing faster progress, a candour few governments would put in print.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 7</p>
-<h3>Ahead on jobs and exports, behind on tourism and meetings</h3>
+<p class="k">Figure 7</p>
+<h3>Ahead on jobs and exports, behind on tourism and conferences</h3>
 <p class="sub">Share of the distance from the NST2 baseline to the 2029 target covered by the latest data. The dashed line marks time elapsed: about 30% at end-2025</p>
 <div class="rows" id="g8"></div>
 <p class="src">Sources: NST2; Office of the Prime Minister (jobs, exports FY2024/25, electricity); World Bank WDI; RDB; Rwanda Convention Bureau; NST2 mid-term review (MINECOFIN and UNDP, November 2026).</p>
@@ -375,7 +414,7 @@ table.sc tr.tg td{color:var(--tgt)}
 <p>The longer horizon is where the arithmetic bites. Income per person in dollars grew 5 per cent a year over 2016–25. I model three paths: that trend; an upside at 7.2 per cent, the pace since 2021; and a downside at 3 per cent, under debt and currency pressure.</p>
 </div>
 <figure class="ex wide">
-<p class="k">Exhibit 8</p>
+<p class="k">Figure 8</p>
 <h3>2029 is on trend; 2035 needs nearly three times the pace</h3>
 <div class="two" style="margin-top:14px">
 <div><h4>Growth needed against growth achieved</h4><p class="s4">Average annual growth in GDP per person, current US$</p><div class="rows" id="g9"></div></div>
@@ -391,19 +430,19 @@ table.sc tr.tg td{color:var(--tgt)}
 <p class="src">Sources: World Bank WDI; Vision 2050; NST2; IMF first ECF review (October 2026); The Bourse scenarios.</p>
 </figure>
 <div class="col">
-<p>Three conclusions follow. NST2 is the trend rather than a stretch: its 2029 target needs 5.1 per cent a year. The 2035 ambition is of a different order: 13.6 per cent a year for a decade, close to three times the recent pace. Even the upside reaches only 56 per cent of the target level, and on the base case the goal arrives around 2051. Yet the nearer milestone is real. Barring a currency shock, Rwanda should be reclassified as lower-middle income within one or two annual updates, seven years later than Vision 2020 intended and still worth marking.</p>
-<p>Which brings me back to the panel in Kigali. Doubling private investment, as RDB's 2025–30 strategy promises, will take thousands of decisions like Nawah's, made by companies that could build anywhere. That is capital the plan cannot conjure on its own. The early evidence is that the state knows how to court it; whether it can do so at the scale the arithmetic demands is the question that will decide 2035.</p>
+<p>Three conclusions follow. NST2 is the trend rather than a stretch: its 2029 target needs 5.1 per cent a year. The 2035 ambition is of a different order: 13.6 per cent a year for a decade, close to three times the recent pace. Even the upside reaches only 56 per cent of the target level, and on the base case the goal arrives around 2051. The nearer milestone is nonetheless real. Barring a currency shock, Rwanda should be reclassified as lower-middle income within one or two annual updates, seven years later than Vision 2020 intended and still worth marking.</p>
+<p>Which brings me back to the panel in Kigali. Doubling private investment, as RDB's 2025–30 strategy promises, will take thousands of decisions like Nawah's, made by companies that could build anywhere. That is capital no plan can summon on its own. The early evidence is that the state knows how to court it; whether it can do so at the scale the arithmetic demands is the question that will decide 2035.</p>
 </div></section>
 
 <section class="chap" id="lessons"><div class="col">
-<h2><span class="no">8</span>Notes for the boardroom</h2>
-<p>In my work with growth-stage companies I see Rwanda's tensions at smaller scale: ambitious plans, thin balance sheets and a standing question about whether execution or the market is the binding constraint. Five lessons travel.</p>
+<h2><span class="no">8</span>What leaders can take from it</h2>
+<p>Rwanda is not a template; few countries share its scale, its history or its political settlement. But several of its disciplines travel, to ministries, development institutions and large organisations alike.</p>
 <ol class="lessons">
 <li><div><b>Publish the scorecard.</b><p>Imihigo works because targets have named owners and are judged where everyone can see them. Commitments made in public are kept more often than those made in private.</p></div></li>
-<li><div><b>Optimise for consistency.</b><p>Steady growth lowers the cost of capital and lengthens everyone's horizon. Avoiding the bad year is often worth more than chasing the great one.</p></div></li>
-<li><div><b>Compete where your constraints don't bind.</b><p>Rwanda could not move closer to the sea, so it built a product geography cannot touch. A structural disadvantage is an argument for choosing a different game, not for playing the same one harder.</p></div></li>
-<li><div><b>Price scarcity with conviction.</b><p>Doubling the gorilla permit raised revenue and protected the asset. A scarce product priced low is a subsidy to your customers.</p></div></li>
-<li><div><b>Separate what you command from what you must earn.</b><p>Rwanda hits the goals it controls and misses those that depend on others' decisions. Purpose can sustain discipline for decades, but capital sets the ceiling. Plan, fund and judge the two kinds of target differently.</p></div></li>
+<li><div><b>Value consistency over peaks.</b><p>Steady growth lengthens everyone's horizon and lowers the cost of capital. Avoiding the bad year is often worth more than chasing the exceptional one.</p></div></li>
+<li><div><b>Compete where your constraints do not bind.</b><p>Rwanda could not move closer to the sea, so it built advantages geography cannot touch. A structural handicap is an argument for choosing a different contest, not for fighting the same one harder.</p></div></li>
+<li><div><b>Build assets that serve several purposes.</b><p>The same arena hosts conferences, basketball and the opening of a cycling world championship; the new airport is meant to serve tourists, delegates and Formula One crowds alike. Shared infrastructure raises the return on every dollar of public money.</p></div></li>
+<li><div><b>Separate what you control from what you must earn.</b><p>Rwanda hits the goals it controls and misses those that depend on others. Purpose can sustain discipline for decades, but private capital sets the ceiling. Plan, fund and judge the two kinds of target differently.</p></div></li>
 </ol>
 </div></section>
 
@@ -490,18 +529,20 @@ g2(s,c){const W=s.clientWidth,H=s.clientHeight,n=narrow(),m={l:n?92:150,r:n?78:1
   o+=`<line class="fade" x1="${x(mean)}" x2="${x(mean)}" y1="${cy-rh*.3}" y2="${cy+rh*.3}" stroke="${c.ink}" stroke-width="2"/><circle class="fade" cx="${x(ex)}" cy="${cy}" r="8" fill="none" stroke="${rw?c.acc:c.mute}" stroke-width="2"/>`;
   o+=`<text x="${W-4}" y="${cy+4}" text-anchor="end" ${rw?'class="lab"':''}>${mean.toFixed(1)}% · ${ex.toFixed(1)}%</text>`});
  s.innerHTML=o},
-g5(s,c){const W=s.clientWidth,H=s.clientHeight,n=narrow(),m={l:n?86:168,r:14,t:30,b:28};
+g5(s,c){const W=s.clientWidth,H=s.clientHeight,n=narrow(),m={l:n?84:172,r:16,t:30,b:28};
  const x=lin(2018,2033,m.l,W-m.r);
- const rows=[["Arsenal (sleeve)",2018,2026.5,""],["Paris Saint-Germain",2019.9,2028.5,"to 2028"],["Basketball Africa League",2021.4,2028.5,"Kigali, BK Arena"],["Bayern Munich",2023,2028,"youth focus"],["Atlético Madrid",2025.3,2028.5,"to 2028"],["LA Clippers, LA Rams",2025.6,2028.5,"US entry"],["Aston Villa (front)",2026.5,2029.5,"~£20m a year"]];
- const rh=(H-m.t-m.b-58)/rows.length;let o='';
+ const A=[["Arsenal",2018,2026.5],["Paris Saint-Germain",2019.9,2028.5],["Bayern Munich",2023,2028],["Atlético Madrid",2025.3,2028.5],["LA Rams & Clippers",2025.6,2028.5],["Aston Villa (front of shirt)",2026.5,2029.5]];
+ const gap=34,rh=(H-m.t-m.b-gap)/(A.length+2),y0=m.t+rh*A.length+gap;let o='';
+ const sh=t=>n?t.replace('Paris Saint-Germain','PSG').replace('LA Rams & Clippers','LA teams').replace('Atlético Madrid','Atlético').replace(' (front of shirt)','').replace('Basketball Africa League','BAL').replace('Bayern Munich','Bayern'):t;
  [2018,2020,2022,2024,2026,2028,2030,2032].forEach(k=>o+=`<line class="ax" x1="${x(k)}" x2="${x(k)}" y1="${m.t}" y2="${H-m.b}"/><text x="${x(k)}" y="${H-8}" text-anchor="middle">${n&&k%4?'':k}</text>`);
- const td=x(2026.93);o+=`<line x1="${td}" x2="${td}" y1="${m.t-12}" y2="${H-m.b}" stroke="${c.ink}" stroke-dasharray="3 3"/><text x="${td+6}" y="${m.t-14}" class="lab" style="font-size:11.5px">Today</text>`;
- rows.forEach(([t,a,b,note],i)=>{const cy=m.t+rh*(i+.5),hi=i===6;
-  o+=`<text x="${m.l-10}" y="${cy+4}" text-anchor="end" ${hi?'class="lab"':''}>${n?t.split(' (')[0].replace('Basketball Africa League','BAL').replace('Paris Saint-Germain','PSG').replace('LA Clippers, LA Rams','LA teams'):t}</text>`;
-  o+=`<rect class="gx" style="transition-delay:${i*.1}s" x="${x(a)}" y="${cy-rh*.2}" width="${x(b)-x(a)}" height="${rh*.4}" rx="${rh*.2}" fill="${hi?c.acc:c.peer}"/>`;
-  if(!n)o+=`<text class="fade" x="${x(b)+8}" y="${cy+4}" ${hi?`style="fill:${c.acc};font-weight:600"`:''}>${note}</text>`});
- const ey=H-m.b-28;o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ey}" y2="${ey}" stroke="${c.mute}"/><text x="${m.l-10}" y="${ey+4}" text-anchor="end" class="lab">Hosted</text>`;
- [[2024.95,'FIA awards',0],[2025.72,'UCI Worlds',0],[2028,'Bugesera airport',1],[2031.5,'F1 African GP',1]].forEach(([k,t,f],i)=>{const X=x(k);o+=`<g class="fade" style="transition-delay:${.7+i*.15}s">${f?dia(X,ey,6,c.soft,c.tgt):dia(X,ey,6,c.tgt)}<text x="${X}" y="${ey+(i%2?-12:22)}" text-anchor="middle" class="lab" style="font-size:11.5px">${n?t.replace(' airport','').replace(' African GP',''):t}</text></g>`});
+ const td=x(2026.93);o+=`<line x1="${td}" x2="${td}" y1="${m.t-10}" y2="${H-m.b}" stroke="${c.ink}" stroke-dasharray="3 3"/><text x="${td+6}" y="${m.t-14}" class="lab" style="font-size:11.5px">Today</text>`;
+ o+=`<text x="0" y="${m.t-14}" class="lab" style="font-size:12px;fill:${c.mute}">CLUB PARTNERSHIPS</text>`;
+ A.forEach(([t,a,b],i)=>{const cy=m.t+rh*(i+.5),hi=i===A.length-1;
+  o+=`<text x="${m.l-10}" y="${cy+4}" text-anchor="end" ${hi?'class="lab"':''}>${sh(t)}</text><rect class="gx" style="transition-delay:${i*.08}s" x="${x(a)}" y="${cy-rh*.18}" width="${x(b)-x(a)}" height="${rh*.36}" rx="${rh*.18}" fill="${hi?c.acc:c.peer}"/>`});
+ o+=`<text x="0" y="${y0-12}" class="lab" style="font-size:12px;fill:${c.mute}">${n?'HOSTED':'HOSTED EVENTS AND INFRASTRUCTURE'}</text>`;
+ const by=y0+rh*.5;o+=`<text x="${m.l-10}" y="${by+4}" text-anchor="end">${sh('Basketball Africa League')}</text><rect class="gx" x="${x(2021.4)}" y="${by-rh*.18}" width="${x(2028.5)-x(2021.4)}" height="${rh*.36}" rx="${rh*.18}" fill="${c.tgt}"/>`;
+ const ey=y0+rh*1.5;o+=`<line x1="${x(2018)}" x2="${x(2033)}" y1="${ey}" y2="${ey}" stroke="${c.rule}"/><text x="${m.l-10}" y="${ey+4}" text-anchor="end">${n?'Milestones':'One-off milestones'}</text>`;
+ [[2025.72,'Cycling worlds',0],[2028,'Bugesera airport',1],[2031.5,'Formula One',1]].forEach(([k,t,f],i)=>{const X=x(k);o+=`<g class="fade" style="transition-delay:${.5+i*.15}s">${f?dia(X,ey,7,'#fff',c.tgt):dia(X,ey,7,c.tgt)}<text x="${X}" y="${n&&i===1?ey+22:ey-13}" text-anchor="middle" class="lab" style="font-size:11.5px">${n?t.replace(' airport','').replace('Cycling worlds','UCI').replace('Formula One','F1'):t}</text></g>`});
  s.innerHTML=o},
 g6b(s,c){const W=s.clientWidth,H=s.clientHeight,m={l:38,r:12,t:14,b:24};
  const x=lin(2000,2031,m.l,W-m.r),y=lin(0,100,H-m.b,m.t);
@@ -524,9 +565,9 @@ g7(s,c){const W=s.clientWidth,H=s.clientHeight,n=narrow(),m={l:52,r:n?62:92,t:14
  s.innerHTML=o}
 };
 
-const st=(p,ok)=>p>=100?['m','Met']:p>=85?['p','Partly met']:['x','Missed'];
+const heat=p=>{const t=Math.max(0,Math.min(1,(p-10)/80)),A=[178,58,46],B=[208,138,30],G=[47,125,78];const [u,v,k]=t<.5?[A,B,t*2]:[B,G,(t-.5)*2];return 'rgb('+u.map((a,q)=>Math.round(a+(v[q]-a)*k)).join(',')+')'};
 const SC=[["Vision 2020, by 2020"],["Life expectancy","49 → 67.0 years · aim 66",106],["Population growth","2.9% → 2.24% · aim 2.2%",94],["Electricity access","2% → 45% · aim 75%",59],["GDP per person","$220 → $803 · aim $1,240",57],["Poverty rate","60.4% → 38.2% · aim 20%",55],["Inequality (Gini)","0.454 → 0.429 · aim 0.35",24],["NST1, 2017–24"],["Jobs created","1.37m · aim 1.5m",91],["Electricity access","34% → 79% · aim 100%",68]];
-document.getElementById('g4').innerHTML=SC.map(([t,s,p])=>p==null?`<div class="grp">${t}</div>`:(()=>{const [k,l]=st(p);return `<div class="row"><div class="h"><b>${t}</b><span>${s}</span></div><div class="bar"><i style="--w:${Math.min(p,100)}%;background:${k==='m'?'var(--acc)':k==='p'?'var(--proj)':'var(--tgt)'}"></i></div><span class="chip ${k}">${l} · ${p}%</span></div>`})()).join('');
+document.getElementById('g4').innerHTML=SC.map(([t,s,p])=>p==null?`<div class="grp">${t}</div>`:`<div class="row" style="grid-template-columns:minmax(0,1fr) 56px"><div class="h"><b>${t}</b><span>${s}</span></div><div class="bar"><i style="--w:${Math.min(p,100)}%;background:${heat(p)}"></i></div><b class="pct" style="color:${heat(p)}">${p}%</b></div>`).join('');
 const NS=[["Jobs created","0 → 0.8m · target 1.25m",64],["Exports","$3.5bn → $5.7bn · target $7.3bn",58],["GDP per person","$1,040 → $1,124 · target $1,370",25],["Electricity access","78.9% → 82.9% · target 100%",19],["Tourism receipts","$620m → $685m · target $1.1bn",14],["Meetings (MICE) revenue","$95m → $94.7m · target $224m",0]];
 document.getElementById('g8').innerHTML=NS.map(([t,s,p])=>`<div class="row"><div class="h"><b>${t}</b><span>${s}</span></div><div class="bar" style="overflow:visible"><i style="--w:${Math.max(p,1)}%;background:${p>=30?'var(--acc)':'var(--tgt)'}"></i><span style="position:absolute;left:30%;top:-5px;bottom:-5px;border-left:2px dashed var(--ink)"></span></div><span class="chip ${p>=30?'m':'x'}">${p>=30?'Ahead':'Behind'} · ${p}%</span></div>`).join('');
 const GP=[["Achieved, 2016–25","Actual average",5.0,'var(--acc)'],["NST2 target, 2029","$1,124 → $1,370",5.1,'var(--proj)'],["Needed for 2050","$1,124 → $12,476",10.1,'var(--tgt)'],["Needed for 2035","$1,124 → $4,036",13.6,'var(--tgt)']];
