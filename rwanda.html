@@ -13,10 +13,10 @@
 /* VOICE: a weekend big read for executives; measured, numerate, first person, never promotional.
    IDEA: a national prospectus, audited. The plan is read the way an analyst reads a company's guidance.
    PICTURE: Kigali at full bleed under the headline; then the income line from 1990 to 2050 on an ink field.
-   COLOUR and TYPE: The Bourse website system. Paper and ink, oxblood for actuals, graphite dots for projections, ochre for targets, sun gold on the night hero. Newsreader text, Geist for labels and data.
+   COLOUR and TYPE: The Bourse website system. Paper and ink, oxblood for actuals, graphite dots for projections, slate for targets, rose on the night hero. Newsreader text, Geist for labels and data.
    LAYOUT: photographic cover, a 680px reading column, exhibits widen to 1040px, photographs run full bleed. */
 :root{color-scheme:light;--bg:#FBF8F1;--ink:#17140F;--mute:#5E5852;--rule:#E3DCCF;--soft:#F2EDE3;
---acc:#7A2420;--proj:#8A837B;--tgt:#B8741A;--peer:#CFC6B5;--lime:#E9B44C;--night:#17140F}
+--acc:#7A2420;--proj:#8A837B;--tgt:#4F6272;--peer:#CFC6B5;--lime:#C9958F;--night:#17140F}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.74 "Newsreader",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
@@ -32,7 +32,7 @@ a:hover{text-decoration-color:var(--acc)}
 </head>
 <body>
 <style>
-#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--lime);z-index:9}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:9}
 .hero{background:var(--night);color:#f1efea}
 .cover{position:relative;min-height:min(88vh,820px);display:flex;flex-direction:column;overflow:hidden;background:var(--night)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
@@ -170,7 +170,7 @@ table.hk td.g{color:var(--tgt);font-weight:600;white-space:normal}
 .card h4{font:600 17px/1.25 "Geist",sans-serif;color:#fff;margin:0}
 .card .l{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#8f8c86;margin:4px 0 -4px}
 .card p{font-size:14.5px;line-height:1.5;color:#cfccc5;margin:0}
-.card b.v{display:block;white-space:nowrap;font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1;letter-spacing:-.03em;color:var(--lime);margin-top:auto;padding-top:8px}
+.card b.v{display:block;white-space:nowrap;font-weight:500;font-size:clamp(22px,2.3vw,30px);line-height:1;letter-spacing:-.03em;color:#fff;margin-top:auto;padding-top:8px}
 .card .vs{font-size:13.5px;line-height:1.4;color:#a9a69f}
 .card.p b.v{color:#D9D1C2}
 .assets+.photo{margin-top:0}
@@ -503,7 +503,7 @@ function hy(ys,y,f,x0,x1,cls){return ys.map(v=>`<line class="ax" x1="${x0}" x2="
 const charts={
 hc(s){const W=s.clientWidth,H=s.clientHeight,n=narrow(),m={l:44,r:n?64:132,t:26,b:24};
  const x=lin(1990,2050,m.l,W-m.r),y=lg(80,20000,H-m.b,m.t);
- const LIME='#E9B44C',PAPER='#D9D1C2',RED='#E0956B';
+ const LIME='#FBF8F1',PAPER='#D9D1C2',RED='#E0956B';
  let o=hy([100,1000,10000],y,v=>'$'+(v>=1000?v/1000+'k':v),m.l,W-m.r);
  const h=x(2025.5);o+=`<line x1="${h}" x2="${h}" y1="${m.t-14}" y2="${H-m.b}" stroke="#4a4a4f" stroke-dasharray="2 3"/><text x="${h-8}" y="${m.t-6}" text-anchor="end">Actual</text><text x="${h+8}" y="${m.t-6}">Projected</text>`;
  const yrs=[];for(let k=2025;k<=2050;k++)yrs.push(k);const sc=r=>yrs.map(k=>[x(k),y(1123.7*Math.pow(1+r,k-2025))]);
