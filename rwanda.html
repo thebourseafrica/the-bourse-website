@@ -67,6 +67,21 @@ svg .ax{stroke:var(--rule)}
 .fade{opacity:0;transition:opacity .9s ease .5s}.in .fade,.hero .go{opacity:1}
 </style>
 
+<style>
+/* page breaks: two full-bleed ink interludes that turn the reader from one act of the argument to the next */
+.pbreak{background:var(--night);color:#f1efea;margin-top:clamp(56px,8vw,104px);padding:clamp(72px,11vw,136px) 0;text-align:center;position:relative;overflow:hidden}
+.pbreak::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 100%,rgba(122,36,32,.34),transparent 70%);pointer-events:none}
+.pbreak .in{position:relative;max-width:760px;padding:0 max(5vw,18px);opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pbreak.on .in{opacity:1;transform:none}
+.pbreak .orn{display:flex;justify-content:center;gap:10px;margin-bottom:clamp(26px,4vw,40px)}
+.pbreak .orn i{width:6px;height:6px;background:var(--lime);transform:rotate(45deg);opacity:.85}
+.pbreak .orn i:nth-child(2){opacity:.5}.pbreak .orn i:nth-child(3){opacity:.25}
+.pbreak .big{display:block;font-weight:500;font-size:clamp(84px,15vw,184px);line-height:.86;letter-spacing:-.045em;color:#fff}
+.pbreak .big small{font-size:.42em;letter-spacing:-.02em;color:var(--lime);margin-left:.06em}
+.pbreak p{font-size:clamp(20px,2.4vw,27px);line-height:1.38;color:#e7e2d9;margin:clamp(22px,3vw,32px) auto 0;max-width:30ch;text-wrap:balance}
+.pbreak .nx{display:inline-block;font:600 12px/1 "Geist",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a9a69f;margin-top:clamp(30px,4vw,44px);padding-top:16px;border-top:1px solid #34302b}
+.pbreak+.chap{padding-top:clamp(56px,7vw,92px)}
+</style>
 <div id="progress" aria-hidden="true"></div>
 <header class="hero">
 <div class="cover">
@@ -301,6 +316,8 @@ footer b{font:600 17px/1 "Geist",sans-serif;letter-spacing:-.045em;color:var(--i
 <blockquote>Rwanda's discipline holds because most Rwandans have bought into the purpose behind it.</blockquote>
 </div></section>
 
+<aside class="pbreak" aria-label="Interlude"><div class="in"><div class="orn" aria-hidden="true"><i></i><i></i><i></i></div><span class="big">7.8<small>%</small></span><p>Average yearly growth since 1996, delivered against plans written down in public, where every promise can be checked.</p><span class="nx">Next · Ambition in overdrive?</span></div></aside>
+
 <section class="chap" id="scorecard"><div class="col">
 <h2><span class="no">2</span>Ambition in overdrive?</h2>
 <p>Rwanda sets its targets high by design: stretch goals keep every ministry and district under pressure to deliver. Ambition is easiest to meet, though, where the state holds the levers, and the country's own scorecard shows the limits of that approach. Where the state could deliver on its own, it mostly did. Life expectancy passed its 2020 goal, and under-five mortality fell from 193 per 1,000 births in 1993 to 38. Electricity access rose from 2 per cent to 45 per cent over Vision 2020: short of the 75 per cent target, but a large gain from almost nothing.</p>
@@ -427,6 +444,8 @@ footer b{font:600 17px/1 "Geist",sans-serif;letter-spacing:-.045em;color:var(--i
 <p class="src">Source: World Bank WDI (NY.GDP.PCAP.KD), 2025 data; The Bourse projection.</p>
 </figure>
 </section>
+
+<aside class="pbreak" aria-label="Interlude"><div class="in"><div class="orn" aria-hidden="true"><i></i><i></i><i></i></div><span class="big">13.6<small>%</small></span><p>The yearly growth in income per person that the 2035 goal now requires, nearly three times the recent pace.</p><span class="nx">Next · The 2035 extrapolation</span></div></aside>
 
 <section class="chap" id="checkpoint"><div class="col">
 <h2><span class="no">6</span>The 2035 extrapolation</h2>
@@ -598,6 +617,7 @@ const mo=new MutationObserver(()=>draw());mo.observe(R,{attributes:true,attribut
 const ss=document.createElement('style');ss.textContent='.gx{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1s cubic-bezier(.3,.6,.2,1)}.in .gx{transform:scaleX(1)}.gy{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform 1s cubic-bezier(.3,.6,.2,1)}.in .gy{transform:scaleY(1)}';document.head.appendChild(ss);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('figure.ex').forEach(f=>io.observe(f));
+const pio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');pio.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll('.pbreak').forEach(b=>pio.observe(b));
 draw();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#hc .draw,#hc .fade').forEach(e=>e.classList.add('go'))));
 const hc=document.getElementById('hc');const ho=new MutationObserver(()=>hc.querySelectorAll('.draw,.fade').forEach(e=>e.classList.add('go')));ho.observe(hc,{childList:true});
