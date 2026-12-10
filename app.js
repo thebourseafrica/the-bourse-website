@@ -26,11 +26,11 @@ const SRCSET = (id) => [1080, 1600, 2400, 3200].map((w) => U(id, w) + ' ' + w + 
 const SECIMG = { finance: '1637459296722-21d4d4413053', economics: '1678182451047-196f22a4143e', 'business-investments': '1610374792793-f016b77ca51a', industries: '1748944078380-3d12ffee7378', 'case-studies': '1593182440709-4b7b56482c55', leaders: '1542744173-8e7e53415bb0' };
 const pic = (i, sizes) => i.u ? `src="${U(i.u, 900)}" srcset="${[600, 900, 1400].map((w) => U(i.u, w) + ' ' + w + 'w').join(', ')}" sizes="${sizes || '(max-width:900px) 80vw, 25vw'}"` : `src="${esc(i.img)}"`;
 const CITIES = [
-  { name: 'Johannesburg', id: '1637459297091-7fe9bc76b745', alt: 'Sandton, Johannesburg’s financial district' },
-  { name: 'Nairobi', id: '1693902997450-7e912c0d3554', alt: 'Nairobi city centre under a bright sky' },
-  { name: 'Lagos', id: '1765475467677-579353b25ce0', alt: 'Victoria Island, Lagos, from the water' },
+  { name: 'Nairobi', id: '1693902997450-7e912c0d3554', alt: 'Nairobi’s skyline around the Kenyatta International Convention Centre' },
+  { name: 'Kigali', id: '1708772565588-33785e13aa46', alt: 'Kigali spread across its hills' },
+  { name: 'Cape Town', id: '1585061528750-3baca2cb6a10', alt: 'Cape Town from the air, beneath Table Mountain' },
   { name: 'Cairo', id: '1634154955216-0a8455e2fb15', alt: 'Cairo and the Nile at sunset' },
-  { name: 'Dar es Salaam', id: '1674334264912-704cb2a24b37', alt: 'Dar es Salaam’s skyline and harbour' }
+  { name: 'Addis Ababa', id: '1686143293611-85158a1a9370', alt: 'Towers on Churchill Avenue, Addis Ababa' }
 ];
 // ---- The BOB (Bourse Order Book). Codes are African gemstones; add new deals here. revenue: null shows "On request". ----
 const DEALS = [
@@ -98,7 +98,7 @@ $('q2').addEventListener('input', () => runSearch($('q2').value));
 // ---- photos with data-u ----
 document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im.dataset.u); im.sizes = '100vw'; im.src = U(im.dataset.u, 1600); });
 
-// ---- city stage: skylines cross-fade on a quiet timer; the italic word changes with each ----
+// ---- city stage: African capitals cross-fade on a quiet timer; the italic word changes with each ----
 (function stage() {
   const st = $('stage'); if (!st) return;
   const bars = $('cities'); if (bars) bars.remove();
