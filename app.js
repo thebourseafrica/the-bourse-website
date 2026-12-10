@@ -119,20 +119,22 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
   const seed = shuffle(CITIES.map((c) => ({ city: c.name, alt: c.alt, src: U(c.id, 1600), srcset: SRCSET(c.id), credit: 'Unsplash (Unsplash Licence)', key: c.id })));
   const queue = [], seen = new Set();
   let order = shuffle(CAPITALS.slice()), oi = 0, busy = false;
-  // free photographs from Wikimedia Commons: views and skylines only, 3,000 px wide or more, landscape
-  const TERMS = ['skyline', 'cityscape', 'panorama', 'aerial', 'view', 'downtown', 'waterfront', 'skyscrapers', 'CBD', 'overview'].map((t) => 'intitle:' + t).join(' OR ');
-  const AVOID = /(map|flag|logo|seal|coat of arms|portrait|interior|mosque interior|church interior|museum|statue|people|market stall|plan|diagram|night sky)/i;
-  const fromCommons = (city) => fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsrsearch: `"${city}" (${TERMS}) filew:>2999 filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '2400', iiextmetadatafilter: 'Artist|LicenseShortName' }))
+  // free photographs from Wikimedia Commons: views and skylines only, 3,000 px wide or more, landscape.
+  // Wikimedia serves hotlinked thumbnails only at its standard widths (1920 and 3840 here), so no other size is asked for.
+  const TERMS = ['skyline', 'cityscape', 'panorama', 'aerial view', 'downtown', 'city view'];
+  const VIEW = /(skyline|cityscape|panoram|aerial|view|vue|vista|downtown|waterfront|city ?cent|cbd|skyscraper|overlook|from above|from the hill|drone)/i;
+  const AVOID = /(map|flag|logo|seal|coat of arms|portrait|interior|museum|statue|people|crowd|plan|diagram|stamp|poster)/i;
+  const fromCommons = (city) => fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsrsearch: `${city} ${TERMS[Math.floor(Math.random() * TERMS.length)]} filew:>2999 filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1920', iiextmetadatafilter: 'Artist|LicenseShortName' }))
     .then((r) => r.json()).then((j) => Object.values((j.query || {}).pages || {}).map((p) => {
-      const ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl || ii.mime !== 'image/jpeg' || AVOID.test(p.title)) return null;
-      const r = ii.width / ii.height; if (ii.width < 3000 || r < 1.35 || r > 2.4) return null;
-      const m = ii.extmetadata || {}, set = [1600, 2400, 3200].filter((w) => w <= ii.width).map((w) => ii.thumburl.replace('/2400px-', '/' + w + 'px-') + ' ' + w + 'w').join(', ');
-      return { city, alt: 'A view of ' + city, src: ii.thumburl, srcset: set, credit: [strip((m.Artist || {}).value), strip((m.LicenseShortName || {}).value)].filter(Boolean).join(', ') + ' (Wikimedia Commons)', page: ii.descriptionurl, key: p.title };
+      const ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl || ii.mime !== 'image/jpeg' || !VIEW.test(p.title) || AVOID.test(p.title)) return null;
+      const r = ii.width / ii.height; if (ii.width < 3000 || r < 1.3 || r > 2.4) return null;
+      const m = ii.extmetadata || {}, big = ii.width >= 3840 ? ', ' + ii.thumburl.replace('/1920px-', '/3840px-') + ' 3840w' : '';
+      return { city, alt: 'A view of ' + city, src: ii.thumburl, srcset: ii.thumburl + ' 1920w' + big, credit: [strip((m.Artist || {}).value), strip((m.LicenseShortName || {}).value)].filter(Boolean).join(', ') + ' (Wikimedia Commons)', page: ii.descriptionurl, key: p.title };
     }).filter(Boolean));
   const refill = () => {
     if (busy || queue.length > 20) return; busy = true;
-    const batch = []; for (let k = 0; k < 6; k++) { batch.push(order[oi % order.length]); oi++; if (oi % order.length === 0) order = shuffle(order); }
-    Promise.allSettled(batch.map((c) => fromCommons(c).then((xs) => shuffle(xs).slice(0, 12))))
+    const batch = []; for (let k = 0; k < 8; k++) { batch.push(order[oi % order.length]); oi++; if (oi % order.length === 0) order = shuffle(order); }
+    Promise.allSettled(batch.map((c) => fromCommons(c).then((xs) => shuffle(xs).slice(0, 10))))
       .then((rs) => { rs.forEach((r) => { if (r.status === 'fulfilled') r.value.forEach((x) => { if (!seen.has(x.key) && fresh(x.key)) { seen.add(x.key); queue.push(x); } }); }); shuffle(queue); busy = false; }, () => { busy = false; });
   };
   // photo credits are not shown on the photograph; the licences are honoured on a credits list in the footer
@@ -163,7 +165,8 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
     const fig = figs[1 - cur], im = fig.querySelector('img');
     show(fig, x);
     const ready = im.decode ? im.decode() : Promise.resolve();
-    ready.then(() => { swap(); mark(x.key); credit(x); fig.classList.add('on'); figs[cur].classList.remove('on'); cur = 1 - cur; tick(); }, () => tick());
+    // a photo that fails to load is skipped at once and the next one tried
+    ready.then(() => { swap(); mark(x.key); credit(x); fig.classList.add('on'); figs[cur].classList.remove('on'); cur = 1 - cur; tick(); }, () => { seen.add(x.key); clearTimeout(timer); timer = setTimeout(step, 60); });
   };
   refill();
   tick();
