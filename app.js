@@ -98,7 +98,7 @@ $('q2').addEventListener('input', () => runSearch($('q2').value));
 // ---- photos with data-u ----
 document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im.dataset.u); im.sizes = '100vw'; im.src = U(im.dataset.u, 1600); });
 
-// ---- city stage: skylines cross-fade on a quiet timer; the gold word changes with each ----
+// ---- city stage: skylines cross-fade on a quiet timer; the italic word changes with each ----
 (function stage() {
   const st = $('stage'); if (!st) return;
   const bars = $('cities'); if (bars) bars.remove();
@@ -112,7 +112,7 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
   h1.innerHTML = '<span aria-hidden="true"><span class="l1">Every <span class="rot"><span class="rw">market</span></span></span><br>has a story.</span>';
   const rot = h1.querySelector('.rot'), w = h1.querySelector('.rw');
   const swap = (n) => { const t = WORDS[n % WORDS.length]; if (w.textContent === t) return; rot.classList.add('out'); setTimeout(() => { w.textContent = t; rot.classList.remove('out'); }, 420); };
-  const DWELL = 7000;
+  const DWELL = 2000;
   let cur = 0, timer = 0;
   const paused = () => document.hidden || (st.contains(document.activeElement) && document.activeElement.tagName === 'INPUT');
   const tick = () => { clearTimeout(timer); timer = setTimeout(() => { if (paused()) return tick(); go(cur + 1); }, DWELL); };

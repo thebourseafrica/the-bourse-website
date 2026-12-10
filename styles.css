@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&display=swap');
 /* VOICE: a serious, independent media institution — calm, curious, confident.
    IDEA: an Acquired-style front door to a financial journal: one great moving photograph, the latest story, then the desks.
    PICTURE: Africa's skylines, high-res, cross-fading behind the masthead (Johannesburg first); Cape Town for Bourse Ventures.
@@ -94,16 +93,16 @@ footer{border-top:1px solid var(--rule);margin-top:24px}
 .cities{display:none}
 .stage.short{height:min(78svh,760px);min-height:540px}
 .slides,.slide{position:absolute;inset:0;margin:0}
-.slide{opacity:0;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)}
+.slide{opacity:0;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 .slide.on{opacity:1}
-.slide img{position:absolute;inset:0;height:100%;border-radius:0;transform:scale(1.07);transition:transform 9s cubic-bezier(.2,0,.2,1)}
+.slide img{position:absolute;inset:0;height:100%;border-radius:0;transform:scale(1.04);transition:transform 2.6s cubic-bezier(.2,0,.2,1)}
 .slide.on img{transform:scale(1)}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.42) 0%,rgba(12,10,8,0) 26%,rgba(12,10,8,.08) 48%,rgba(12,10,8,.62) 78%,rgba(12,10,8,.86) 100%)}
 .stage-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 clamp(24px,5vw,72px) clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:end}
 .stage h1{font-size:clamp(52px,7.6vw,118px);line-height:.92;letter-spacing:-.028em;font-weight:400;margin-top:18px;text-shadow:0 2px 40px rgba(0,0,0,.25)}
 .stage h1{text-wrap:wrap}
 .stage h1 .l1{white-space:nowrap}
-.rot{color:#E3B36A;font-family:'Bodoni Moda','Didot','Bodoni 72',Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.01em;display:inline-block;padding-right:.06em}
+.rot{color:#fff;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.02em;display:inline-block;padding-right:.06em}
 .rot .rw{display:inline-block;transition:opacity .42s ease,transform .42s cubic-bezier(.2,.7,.2,1),filter .42s ease}
 .rot.out .rw{opacity:0;transform:translateY(.18em);filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.rot .rw{transition:opacity .3s}.rot.out .rw{transform:none;filter:none}}
@@ -301,3 +300,4 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns
   .agrp-h{position:static}
 }
 @media (prefers-reduced-motion:reduce){.slide,.slide img{transition:none!important}.slide img{transform:none!important}}
+.cap[style*="E8C9A6"]{color:#C9958F!important}
