@@ -39,7 +39,7 @@ a:hover{text-decoration-color:var(--acc)}
 .cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.12) 30%,rgba(11,11,12,.35) 55%,rgba(11,11,12,.92) 100%)}
 .cover .in{position:relative;flex:1;display:flex;flex-direction:column;width:100%}
 .in{max-width:1040px;margin:0 auto;padding:22px max(4vw,16px) clamp(32px,5vw,56px)}
-.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;font:500 14px/1.3 "Geist",sans-serif;color:#d6d3cc;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.22)}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:500 14px/1.3 "Geist",sans-serif;color:#d6d3cc;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.22)}
 .mast b{font:600 22px/1 "Geist",sans-serif;letter-spacing:-.045em;color:#fff}
 .kick{font:600 14px/1 "Geist",sans-serif;color:var(--lime);margin:auto 0 16px;padding-top:clamp(48px,10vw,120px)}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:.94;letter-spacing:-.035em;margin:0 0 20px;color:#fff}
@@ -73,7 +73,7 @@ svg .ax{stroke:var(--rule)}
 <img class="ph" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kigali2018.jpg?width=2400" srcset="https://commons.wikimedia.org/wiki/Special:FilePath/Kigali2018.jpg?width=1200 1200w, https://commons.wikimedia.org/wiki/Special:FilePath/Kigali2018.jpg?width=2400 2400w, https://commons.wikimedia.org/wiki/Special:FilePath/Kigali2018.jpg?width=3600 3600w" sizes="100vw" alt="Kigali's hills and city centre" fetchpriority="high">
 <div class="scrim"></div>
 <div class="in">
-<div class="mast"><a href="/#home" style="color:#fff;text-decoration:none"><b>The Bourse</b></a><span><a href="/#economics" style="color:inherit;text-decoration:none">Economies</a> · December 2026</span></div>
+<div class="mast"><a href="/#home" style="display:flex;text-decoration:none" aria-label="The Bourse — home"><img src="/img/logo-paper.svg" alt="The Bourse" style="height:20px;width:auto;display:block"></a><span><a href="/#economics" style="color:inherit;text-decoration:none">Economies</a> · December 2026</span></div>
 <p class="kick">Rwanda at 31</p>
 <h1>Built to Plan</h1>
 <p class="dek">Rwanda has rebuilt itself faster and more steadily than almost any economy of our time. What can its execution teach leaders, and where does even a well-run plan reach its limits?</p>
@@ -476,7 +476,7 @@ footer b{font:600 17px/1 "Geist",sans-serif;letter-spacing:-.045em;color:var(--i
 <p class="method">Method: growth rates are compound annual rates. Income per person is GDP per capita in current dollars ($) unless stated; World Bank income groups use GNI per person (Atlas method). Real figures use constant 2015 dollars. Levels reflect the statistics office's 2025 GDP rebasing. Scenarios extend 2016–25 trends and are not forecasts. Saving refers to gross national saving (World Bank, 2024). Photographs credited where they appear.</p>
 </div></section>
 </main>
-<footer><a href="/#home" style="text-decoration:none"><b>The Bourse</b></a><span><a href="/#all" style="color:inherit">All issues</a> · <a href="/#subscribe" style="color:inherit">Subscribe</a></span></footer>
+<footer><a href="/#home" style="display:flex;text-decoration:none" aria-label="The Bourse — home"><img src="/img/logo.svg" alt="The Bourse" style="height:16px;width:auto;display:block"></a><span><a href="/#all" style="color:inherit">All issues</a> · <a href="/#subscribe" style="color:inherit">Subscribe</a></span></footer>
 
 <script>
 {const kill=i=>{const t=i.closest('.trip');if(t){i.closest('figure').remove();if(!t.querySelector('figure'))t.remove();return}const f=i.closest('figure.photo,figure.me,figure.inl');if(f)f.remove();else if(i.closest('.card,.xp'))i.remove();else{i.remove();document.querySelectorAll('.ph-credit').forEach(c=>c.remove())}};
