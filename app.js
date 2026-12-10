@@ -25,10 +25,8 @@ const U = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=cr
 const SRCSET = (id) => [1080, 1600, 2400, 3200].map((w) => U(id, w) + ' ' + w + 'w').join(', ');
 const SECIMG = { finance: '1637459296722-21d4d4413053', economics: '1678182451047-196f22a4143e', 'business-investments': '1610374792793-f016b77ca51a', industries: '1748944078380-3d12ffee7378', 'case-studies': '1593182440709-4b7b56482c55', leaders: '1542744173-8e7e53415bb0' };
 const pic = (i, sizes) => i.u ? `src="${U(i.u, 900)}" srcset="${[600, 900, 1400].map((w) => U(i.u, w) + ' ' + w + 'w').join(', ')}" sizes="${sizes || '(max-width:900px) 80vw, 25vw'}"` : `src="${esc(i.img)}"`;
-// ---- Hero photography: an evergreen pool of high-resolution photographs of Africa's capital cities, drawn at random on every visit.
-// Set UNSPLASH_KEY (a free Unsplash access key) to draw from Unsplash; otherwise photos come from Wikimedia Commons (3,000 px wide or more).
-// The five curated photographs below open the show and stand in if the live pool cannot be reached. ----
-const UNSPLASH_KEY = '';
+// ---- Hero photography: free, high-resolution views of Africa's capital cities, drawn at random on every visit from Wikimedia Commons.
+// The five curated Unsplash photographs below open the show and stand in if the live pool cannot be reached. ----
 const CAPITALS = ['Algiers', 'Luanda', 'Cotonou', 'Gaborone', 'Ouagadougou', 'Bujumbura', 'Praia', 'Yaoundé', 'Bangui', "N'Djamena", 'Moroni', 'Kinshasa', 'Brazzaville', 'Djibouti', 'Cairo', 'Malabo', 'Asmara', 'Mbabane', 'Addis Ababa', 'Libreville', 'Banjul', 'Accra', 'Conakry', 'Bissau', 'Abidjan', 'Nairobi', 'Maseru', 'Monrovia', 'Tripoli', 'Antananarivo', 'Lilongwe', 'Bamako', 'Nouakchott', 'Port Louis', 'Rabat', 'Maputo', 'Windhoek', 'Niamey', 'Abuja', 'Kigali', 'São Tomé', 'Dakar', 'Victoria, Seychelles', 'Freetown', 'Mogadishu', 'Pretoria', 'Cape Town', 'Juba', 'Khartoum', 'Dodoma', 'Lomé', 'Tunis', 'Kampala', 'Lusaka', 'Harare'];
 const CITIES = [
   { name: 'Nairobi', id: '1693902997450-7e912c0d3554', alt: 'Nairobi’s skyline around the Kenyatta International Convention Centre' },
@@ -103,37 +101,47 @@ $('q2').addEventListener('input', () => runSearch($('q2').value));
 // ---- photos with data-u ----
 document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im.dataset.u); im.sizes = '100vw'; im.src = U(im.dataset.u, 1600); });
 
-// ---- city stage: a new capital every two seconds; the italic word changes with each ----
+// ---- city stage: a new capital-city view every two seconds; no photograph repeats within ten minutes ----
 (function stage() {
   const st = $('stage'); if (!st) return;
   const bars = $('cities'); if (bars) bars.remove();
   st.removeAttribute('aria-roledescription');
+  const WINDOW = 10 * 60 * 1000, DWELL = 2000, LS = 'bourse-hero-recent';
   const strip = (h) => { const d = document.createElement('div'); d.innerHTML = h || ''; return d.textContent.replace(/\s+/g, ' ').trim(); };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const seed = shuffle(CITIES.map((c) => ({ city: c.name, alt: c.alt, src: U(c.id, 1600), srcset: SRCSET(c.id), credit: 'Unsplash', key: c.id })));
-  const queue = [], seen = new Set(seed.map((x) => x.key));
-  let order = shuffle(CAPITALS.slice()), oi = 0, busy = false, si = 0;
-  const fromCommons = (city) => fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '40', gsrsearch: `"${city}" (skyline OR cityscape OR panorama OR aerial OR downtown OR waterfront) filew:>2999 filetype:bitmap -map -flag -logo`, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '2400', iiextmetadatafilter: 'Artist|LicenseShortName' }))
+  // photographs shown in the last ten minutes, kept across page loads so a refresh does not bring them back
+  let recent = {};
+  try { recent = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { recent = {}; }
+  const now = Date.now();
+  Object.keys(recent).forEach((k) => { if (now - recent[k] > WINDOW) delete recent[k]; });
+  const mark = (k) => { recent[k] = Date.now(); try { localStorage.setItem(LS, JSON.stringify(recent)); } catch (e) {} };
+  const fresh = (k) => !recent[k] || Date.now() - recent[k] > WINDOW;
+  const seed = shuffle(CITIES.map((c) => ({ city: c.name, alt: c.alt, src: U(c.id, 1600), srcset: SRCSET(c.id), credit: 'Unsplash (Unsplash Licence)', key: c.id })));
+  const queue = [], seen = new Set();
+  let order = shuffle(CAPITALS.slice()), oi = 0, busy = false;
+  // free photographs from Wikimedia Commons: views and skylines only, 3,000 px wide or more, landscape
+  const TERMS = ['skyline', 'cityscape', 'panorama', 'aerial', 'view', 'downtown', 'waterfront', 'skyscrapers', 'CBD', 'overview'].map((t) => 'intitle:' + t).join(' OR ');
+  const AVOID = /(map|flag|logo|seal|coat of arms|portrait|interior|mosque interior|church interior|museum|statue|people|market stall|plan|diagram|night sky)/i;
+  const fromCommons = (city) => fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', format: 'json', origin: '*', generator: 'search', gsrnamespace: '6', gsrlimit: '50', gsrsearch: `"${city}" (${TERMS}) filew:>2999 filetype:bitmap`, prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '2400', iiextmetadatafilter: 'Artist|LicenseShortName' }))
     .then((r) => r.json()).then((j) => Object.values((j.query || {}).pages || {}).map((p) => {
-      const ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl) return null;
-      const r = ii.width / ii.height; if (ii.width < 3000 || r < 1.3 || r > 2.3) return null;
+      const ii = (p.imageinfo || [])[0]; if (!ii || !ii.thumburl || ii.mime !== 'image/jpeg' || AVOID.test(p.title)) return null;
+      const r = ii.width / ii.height; if (ii.width < 3000 || r < 1.35 || r > 2.4) return null;
       const m = ii.extmetadata || {}, set = [1600, 2400, 3200].filter((w) => w <= ii.width).map((w) => ii.thumburl.replace('/2400px-', '/' + w + 'px-') + ' ' + w + 'w').join(', ');
-      return { city, alt: city + ': ' + p.title.replace(/^File:|\.[a-z]+$/gi, ''), src: ii.thumburl, srcset: set, credit: [strip((m.Artist || {}).value), strip((m.LicenseShortName || {}).value), 'Wikimedia Commons'].filter(Boolean).join(' · '), key: p.title };
+      return { city, alt: 'A view of ' + city, src: ii.thumburl, srcset: set, credit: [strip((m.Artist || {}).value), strip((m.LicenseShortName || {}).value)].filter(Boolean).join(', ') + ' (Wikimedia Commons)', page: ii.descriptionurl, key: p.title };
     }).filter(Boolean));
-  const fromUnsplash = (city) => fetch('https://api.unsplash.com/search/photos?' + new URLSearchParams({ query: city + ' city skyline', orientation: 'landscape', content_filter: 'high', per_page: '30', client_id: UNSPLASH_KEY }))
-    .then((r) => r.json()).then((j) => (j.results || []).filter((p) => p.width >= 3000).map((p) => ({ city, alt: p.alt_description || city, src: p.urls.raw + '&auto=format&fit=crop&w=2400&q=78', srcset: [1600, 2400, 3200].map((w) => p.urls.raw + '&auto=format&fit=crop&w=' + w + '&q=' + (w > 2000 ? 72 : 80) + ' ' + w + 'w').join(', '), credit: (p.user && p.user.name ? p.user.name + ' · ' : '') + 'Unsplash', key: p.id })));
   const refill = () => {
-    if (busy || queue.length > 8) return; busy = true;
-    const batch = []; for (let k = 0; k < 4; k++) { batch.push(order[oi % order.length]); oi++; if (oi % order.length === 0) order = shuffle(order); }
-    Promise.allSettled(batch.map((c) => (UNSPLASH_KEY ? fromUnsplash(c) : fromCommons(c)).then((xs) => shuffle(xs).slice(0, 6))))
-      .then((rs) => { rs.forEach((r) => { if (r.status === 'fulfilled') r.value.forEach((x) => { if (!seen.has(x.key)) { seen.add(x.key); queue.push(x); } }); }); shuffle(queue); busy = false; });
+    if (busy || queue.length > 20) return; busy = true;
+    const batch = []; for (let k = 0; k < 6; k++) { batch.push(order[oi % order.length]); oi++; if (oi % order.length === 0) order = shuffle(order); }
+    Promise.allSettled(batch.map((c) => fromCommons(c).then((xs) => shuffle(xs).slice(0, 12))))
+      .then((rs) => { rs.forEach((r) => { if (r.status === 'fulfilled') r.value.forEach((x) => { if (!seen.has(x.key) && fresh(x.key)) { seen.add(x.key); queue.push(x); } }); }); shuffle(queue); busy = false; }, () => { busy = false; });
   };
+  // photo credits are not shown on the photograph; the licences are honoured on a credits list in the footer
+  const CREDITS = [];
+  const credit = (x) => { if (!CREDITS.some((c) => c.key === x.key)) CREDITS.unshift(x); };
   const slides = $('slides');
   slides.innerHTML = '<figure class="slide on"><img alt="" fetchpriority="high"></figure><figure class="slide"><img alt=""></figure>';
   const figs = [...slides.querySelectorAll('.slide')];
-  const credit = document.createElement('p'); credit.className = 'stage-credit'; st.appendChild(credit);
   const show = (fig, x) => { const im = fig.querySelector('img'); im.sizes = '100vw'; im.srcset = x.srcset; im.src = x.src; im.alt = x.alt; };
-  const setCredit = (x) => { credit.innerHTML = `<b>${esc(x.city)}</b>${esc(x.credit)}`; };
   const WORDS = ['market', 'industry', 'company', 'founder', 'investor'];
   const h1 = st.querySelector('h1');
   h1.setAttribute('aria-label', 'Every market has a story.');
@@ -141,23 +149,37 @@ document.querySelectorAll('img[data-u]').forEach((im) => { im.srcset = SRCSET(im
   const rot = h1.querySelector('.rot'), w = h1.querySelector('.rw');
   let wi = 0;
   const swap = () => { const t = WORDS[++wi % WORDS.length]; rot.classList.add('out'); setTimeout(() => { w.textContent = t; rot.classList.remove('out'); }, 420); };
-  const DWELL = 2000;
+  const pick = () => { while (queue.length) { const x = queue.shift(); if (fresh(x.key)) return x; } while (seed.length) { const x = seed.shift(); if (fresh(x.key)) return x; } return null; };
   let cur = 0, timer = 0;
-  const first = seed[si++ % seed.length];
-  show(figs[0], first); setCredit(first);
+  const first = pick() || CITIES.map((c) => ({ city: c.name, alt: c.alt, src: U(c.id, 1600), srcset: SRCSET(c.id), credit: 'Unsplash (Unsplash Licence)', key: c.id }))[0];
+  show(figs[0], first); mark(first.key); credit(first);
   const paused = () => document.hidden || (st.contains(document.activeElement) && document.activeElement.tagName === 'INPUT');
-  const next = () => queue.shift() || seed[si++ % seed.length];
   const tick = () => { clearTimeout(timer); timer = setTimeout(step, DWELL); };
   const step = () => {
-    if (paused()) return tick();
     refill();
-    const x = next(), fig = figs[1 - cur], im = fig.querySelector('img');
+    if (paused()) return tick();
+    const x = pick();
+    if (!x) return tick(); // nothing new yet: hold the current view rather than repeat one
+    const fig = figs[1 - cur], im = fig.querySelector('img');
     show(fig, x);
     const ready = im.decode ? im.decode() : Promise.resolve();
-    ready.then(() => { swap(); setCredit(x); fig.classList.add('on'); figs[cur].classList.remove('on'); cur = 1 - cur; tick(); }, () => tick());
+    ready.then(() => { swap(); mark(x.key); credit(x); fig.classList.add('on'); figs[cur].classList.remove('on'); cur = 1 - cur; tick(); }, () => tick());
   };
   refill();
   tick();
+  // footer: photo credits
+  const nav = document.querySelector('footer nav');
+  if (nav) {
+    const a = document.createElement('a'); a.href = '#home'; a.textContent = 'Photo credits'; nav.appendChild(a);
+    const dlg = document.createElement('dialog'); dlg.className = 'credits'; document.body.appendChild(dlg);
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      dlg.innerHTML = `<div class="credits-h"><h2 class="h">Photo credits</h2><button class="pill" type="button" autofocus>Close</button></div><p class="m">Photographs of African capitals shown on this page in your visit, most recent first. All are free to use under the licences given.</p><ol>${CREDITS.map((c) => `<li><b>${esc(c.city)}</b> · ${c.page ? `<a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.credit)}</a>` : esc(c.credit)}</li>`).join('')}</ol>`;
+      dlg.querySelector('button').addEventListener('click', () => dlg.close());
+      dlg.showModal();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
 })();
 
 // ---- The BOB ----
