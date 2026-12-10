@@ -82,6 +82,36 @@ svg .ax{stroke:var(--rule)}
 .pbreak .nx{display:inline-block;font:600 12px/1 "Geist",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a9a69f;margin-top:clamp(30px,4vw,44px);padding-top:16px;border-top:1px solid #34302b}
 .pbreak+.chap{padding-top:clamp(56px,7vw,92px)}
 </style>
+<style>
+/* subscribe nudges: an inline card mid-read, one at the close, and a quiet corner prompt; all hide once the reader subscribes */
+.subcard{max-width:680px;margin:clamp(40px,6vw,64px) auto 0;padding:0 max(5vw,18px)}
+.subcard .box{border:1px solid var(--rule);border-top:2px solid var(--acc);background:#fff;border-radius:14px;padding:clamp(22px,3.4vw,32px);display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 20px;align-items:start}
+.subcard img{width:56px;height:auto;grid-row:span 3;margin-top:4px}
+.subcard .k{font:600 12px/1 "Geist",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);margin:0 0 8px}
+.subcard h3{font-size:clamp(22px,2.6vw,27px);line-height:1.18;margin:0 0 6px}
+.subcard p{font:400 15px/1.5 "Geist",sans-serif;color:var(--mute);margin:0 0 14px}
+.sf{display:flex;gap:8px;flex-wrap:wrap}
+.sf input{flex:1 1 220px;height:46px;border:1px solid #D6CEC0;border-radius:999px;padding:0 18px;font:16px "Geist",sans-serif;color:var(--ink);background:var(--bg)}
+.sf input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(23,20,15,.08)}
+.sf button{height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 13px/1 "Geist",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.sf button:hover{background:var(--acc)}
+.sf .ok{flex-basis:100%;font:400 13.5px/1.4 "Geist",sans-serif;color:var(--ink);min-height:1em}
+.sf .ok a{color:var(--acc)}
+@media(max-width:560px){.subcard .box{grid-template-columns:1fr}.subcard img{grid-row:auto;width:44px}}
+.nudge{position:fixed;right:20px;bottom:20px;z-index:8;width:min(360px,calc(100vw - 32px));background:var(--night);color:#f1efea;border-radius:16px;padding:20px 20px 18px;box-shadow:0 24px 60px -20px rgba(0,0,0,.55);transform:translateY(calc(100% + 40px));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.nudge.on{transform:none}
+.nudge b{display:block;font:500 20px/1.25 "Newsreader",serif;margin:0 28px 6px 0;color:#fff}
+.nudge p{font:400 14px/1.45 "Geist",sans-serif;color:#cfccc5;margin:0 0 14px}
+.nudge .sf input{flex:1 1 0;min-width:0;background:#24201b;border-color:#3a352f;color:#fff;height:42px}
+.nudge .sf input::placeholder{color:#8f8c86}
+.nudge .sf button{background:#FBF8F1;color:var(--ink);height:42px}
+.nudge .sf button:hover{background:var(--lime)}
+.nudge .sf .ok{color:#e7e2d9}.nudge .sf .ok a{color:var(--lime)}
+.nudge .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#a9a69f;font-size:20px;line-height:1;cursor:pointer}
+.nudge .x:hover{background:#2b2620;color:#fff}
+@media(max-width:560px){.nudge{right:12px;left:12px;bottom:12px;width:auto;padding:16px}.nudge p{display:none}.nudge b{font-size:18px;margin-bottom:10px}.nudge .sf .ok:empty{display:none}}
+.subbed .subcard,.subbed .nudge{display:none}
+</style>
 <div id="progress" aria-hidden="true"></div>
 <header class="hero">
 <div class="cover">
@@ -380,6 +410,8 @@ footer b{font:600 17px/1 "Geist",sans-serif;letter-spacing:-.045em;color:var(--i
 <p>Everything in this section, from the convention centre to the airport to the shirt deals, is something a government can pay for, and it gives people reasons to visit, but it does not, on its own, produce the private companies that might turn those visitors into investors.</p>
 </div></section>
 
+<aside class="subcard" aria-label="Subscribe to The Bourse"><div class="box"><img src="/img/bull.svg" alt=""><div><p class="k">Enjoying the read?</p><h3>Get the next long read from The Bourse in your inbox</h3><p>Deeply researched stories on Africa's markets, companies and economies, free to your inbox.</p><form class="sf" data-src="rwanda-mid"><label class="sr" for="e-rwanda-mid" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label><input id="e-rwanda-mid" type="email" required placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button><span class="ok" aria-live="polite"></span></form></div></div></aside>
+
 <section class="chap" id="bill"><div class="col">
 <h2><span class="no">4</span>Financing the growth</h2>
 <p>Most of this has been paid for by the government, and a large share with borrowed money. In 1995 government debt was larger than the whole economy. Debt relief in the mid-2000s wiped out most of it, bringing debt down to about 19 per cent of GDP by 2008. Since then it has more than tripled, to about 65 per cent in 2025, or 73.6 per cent on the IMF's wider measure, which includes guarantees and state-owned companies.</p>
@@ -492,9 +524,11 @@ footer b{font:600 17px/1 "Geist",sans-serif;letter-spacing:-.045em;color:var(--i
 <p class="r">Managing Editor, The Bourse</p>
 <p>Easter Fanning is a venture builder who works alongside growth-stage businesses across Africa. He regards entrepreneurship as among the most powerful levers for lasting socio-economic transformation.</p>
 </div>
+<div class="subcard" style="padding:0;margin-top:36px"><div class="box"><img src="/img/bull.svg" alt=""><div><p class="k">Stay curious</p><h3>Join the readers making sense of business, markets and the world around them</h3><p>Subscribe and we'll send you the next issue as soon as it's published.</p><form class="sf" data-src="rwanda-end"><label class="sr" for="e-rwanda-end" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label><input id="e-rwanda-end" type="email" required placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button><span class="ok" aria-live="polite"></span></form></div></div></div>
 <p class="method">Method: growth rates are compound annual rates. Income per person is GDP per capita in current dollars ($) unless stated; World Bank income groups use GNI per person (Atlas method). Real figures use constant 2015 dollars. Levels reflect the statistics office's 2025 GDP rebasing. Scenarios extend 2016–25 trends and are not forecasts. Saving refers to gross national saving (World Bank, 2024). Photographs credited where they appear.</p>
 </div></section>
 </main>
+<aside class="nudge" aria-label="Subscribe to The Bourse" hidden><button class="x" type="button" aria-label="Close">×</button><b>Don't miss the next long read</b><p>Join The Bourse for free and get each new issue in your inbox.</p><form class="sf" data-src="rwanda-nudge"><label class="sr" for="e-rwanda-nudge" style="position:absolute;width:1px;height:1px;overflow:hidden">Email address</label><input id="e-rwanda-nudge" type="email" required placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button><span class="ok" aria-live="polite"></span></form></aside>
 <footer><a href="/#home" style="display:flex;text-decoration:none" aria-label="The Bourse — home"><img src="/img/logo.svg" alt="The Bourse" style="height:16px;width:auto;display:block"></a><span><a href="/#all" style="color:inherit">All issues</a> · <a href="/#subscribe" style="color:inherit">Subscribe</a></span></footer>
 
 <script>
@@ -624,6 +658,39 @@ const hc=document.getElementById('hc');const ho=new MutationObserver(()=>hc.quer
 const bar=document.getElementById('progress');const onS=()=>{const h=R.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'};addEventListener('scroll',onS,{passive:true});onS();
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
 for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}
+}
+</script>
+<script>
+{
+// subscribe nudges; once someone subscribes (or closes the corner prompt) they are not asked again
+const R=document.documentElement,KS='bourse-subscribed',KD='bourse-nudge-closed',BH='https://bourse-newsletter.beehiiv.com/';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+if(get(KS))R.classList.add('subbed');
+const nd=document.querySelector('.nudge');
+const fallback=`<a href="${BH}" target="_blank" rel="noopener">subscribe on our newsletter page</a>`;
+document.querySelectorAll('form.sf').forEach(f=>f.addEventListener('submit',e=>{
+ e.preventDefault();const ok=f.querySelector('.ok'),email=f.querySelector('input').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ok.textContent='Please enter a valid email address.';return}
+ ok.textContent='Subscribing…';
+ fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,source:f.dataset.src})})
+  .then(r=>r.json().catch(()=>({})).then(j=>({r,j})))
+  .then(({r,j})=>{if(r.ok){ok.textContent='Welcome to The Bourse. Check your inbox to confirm.';put(KS,'1');f.reset();setTimeout(()=>{R.classList.add('subbed');if(nd)nd.classList.remove('on')},3500)}else ok.innerHTML=(j.error?j.error.replace(/[<>&]/g,''):'That didn’t work.')+' You can also '+fallback+'.'})
+  .catch(()=>{ok.innerHTML='That didn’t go through. You can '+fallback+'.'});
+}));
+if(nd&&!get(KS)){
+ const closed=+get(KD)||0;
+ if(Date.now()-closed>14*864e5){
+  nd.hidden=false;let shown=false;
+  const end=document.getElementById('verdict');
+  const cards=[...document.querySelectorAll('.subcard')],vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+  const chk=()=>{const h=R.scrollHeight-innerHeight,p=h>0?scrollY/h:0,atEnd=end&&end.getBoundingClientRect().top<innerHeight,card=cards.some(vis);
+   if(atEnd){nd.classList.remove('on');return}
+   if(p>.45)shown=true;
+   nd.classList.toggle('on',shown&&!card)};
+  addEventListener('scroll',chk,{passive:true});
+  nd.querySelector('.x').addEventListener('click',()=>{nd.classList.remove('on');put(KD,String(Date.now()));removeEventListener('scroll',chk)});
+ }
+}
 }
 </script>
 </body>
